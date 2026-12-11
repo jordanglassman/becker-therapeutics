@@ -40,6 +40,7 @@
 </header>
 <main class="shell">
   <section class="statrow" id="statrow" aria-label="Catalog counts"></section>
+  <section id="site-changes" aria-labelledby="site-changes-heading"><div class="section-head"><div><div class="kicker">Website revisions</div><h2 id="site-changes-heading">What’s New</h2><p>Editorial changes, separate from clinical event dates.</p></div></div><div class="changes" id="site-change-list"></div></section>
   <section id="updates" aria-labelledby="updates-heading">
     <div class="section-head"><div><div class="kicker">Record of changes</div><h2 id="updates-heading">Latest developments</h2><p>Updates link to the underlying clinical, regulatory, or sponsor record.</p></div></div>
     <div class="changes" id="changes"></div>
@@ -49,7 +50,7 @@
     <div class="filterpanel"><div class="filters">
       <div class="field search"><label for="query">Search therapies, developers, mechanisms</label><input id="query" type="search" placeholder="Search the catalog…" autocomplete="off"></div>
       <div class="field"><label for="evidence">Becker evidence</label><select id="evidence"><option value="all">All evidence levels</option><option value="direct">Studied in Becker</option><option value="explicit">Becker plan / designation</option><option value="shared">DMD only / extrapolated</option></select></div>
-      <div class="field"><label for="activity">Development status</label><select id="activity"><option value="all">All statuses</option><option value="active">Active DMD research</option><option value="planned">Becker expansion planned</option><option value="preclinical">Preclinical</option><option value="completed">Completed</option><option value="discontinued">Discontinued</option><option value="observational">Observational</option><option value="stale">Status unconfirmed</option></select></div>
+      <div class="field"><label for="activity">Development status</label><select id="activity"><option value="all">All statuses</option><option value="active">Active DMD research</option><option value="planned">Becker expansion planned</option><option value="preclinical">Preclinical</option><option value="completed">Completed</option><option value="discontinued">Discontinued</option><option value="observational">Observational</option><option value="setback">Regulatory setback</option><option value="stale">Status unconfirmed</option></select></div>
       <div class="field"><label for="target">Therapeutic focus</label><select id="target"><option value="all">All tissues</option><option value="skeletal">Skeletal muscle</option><option value="cardiac">Cardiac muscle</option><option value="both">Skeletal + cardiac</option></select></div>
     </div></div>
     <div class="resultrow"><span id="resultcount" aria-live="polite"></span><button id="reset" class="reset" type="button">Clear filters</button></div>
@@ -86,10 +87,10 @@
   const href = (url, label, cls='') => `<a ${cls ? `class="${cls}" ` : ''}href="${attr(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
   const cite = (refs, order=null) => `<span class="source-small">${refs.map((r,i)=>href(source(r).url, `[${order ? order.indexOf(r)+1 : i+1}]`)).join(' ')}</span>`;
   const evidenceNames = {direct:'Studied in Becker',explicit:'Becker plan / designation',shared:'DMD only / extrapolated'};
-  const statusNames = {active:'Active DMD study',planned:'Expansion planned',preclinical:'Preclinical',completed:'Completed',discontinued:'Discontinued',observational:'Observational',stale:'Status unconfirmed'};
+  const statusNames = {active:'Active DMD study',planned:'Expansion planned',preclinical:'Preclinical',completed:'Completed',discontinued:'Discontinued',observational:'Observational',setback:'Regulatory setback',stale:'Status unconfirmed'};
   const targetNames = {skeletal:'Skeletal',cardiac:'Cardiac',both:'Skeletal + cardiac'};
   const dateHuman = date => new Date(date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-  $('verified').textContent = 'Curated ' + dateHuman(catalog.updated);
+  $('verified').textContent = 'Site revised ' + dateHuman(catalog.updated);
   $('footerdate').textContent = dateHuman(catalog.updated);
   const stats = [
     ['Cataloged therapies',catalog.drugs.length],
@@ -99,6 +100,7 @@
   ];
   $('statrow').innerHTML = stats.map(([t,n])=>`<div class="stat"><strong>${n}</strong><small>${esc(t)}</small></div>`).join('');
   $('changes').innerHTML = catalog.updates.map(u=>`<article class="change"><time datetime="${attr(u.date)}">${dateHuman(u.date)}</time><h3>${esc(u.title)} ${cite(u.refs)}</h3><p>${esc(u.text)} ${cite(u.refs)}</p></article>`).join('');
+  $('site-change-list').innerHTML = [...(catalog.siteChanges || [])].sort((a,b)=>b.date.localeCompare(a.date)).map(u=>`<article class="change"><time datetime="${attr(u.date)}">${href(u.url,dateHuman(u.date))}</time><h3>${esc(u.title)} ${cite(u.refs)}</h3><p>${esc(u.text)} ${cite(u.refs)}</p></article>`).join('');
   function details(drug){
     $('dialog-title').innerHTML = `${href(source(drug.refs[0]).url,drug.name)}${drug.alias ? `<span class="sub"> · ${esc(drug.alias)}</span>` : ''}`;
     $('dialog-sub').innerHTML = `${href(drug.developerUrl,drug.developer)} · ${esc(statusNames[drug.status])}`;
