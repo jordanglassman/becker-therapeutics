@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-14",
+  "updated": "2026-12-11",
   "version": "0.1",
   "sources": {
     "servier": {
@@ -259,9 +259,31 @@
       "publisher": "EU Clinical Trials Register",
       "date": "2012",
       "url": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2011-004667-76/SE"
+    },
+    "cap_crl2": {
+      "title": "Second complete response letter for deramiocel",
+      "publisher": "U.S. FDA",
+      "date": "2026-11-20",
+      "url": "https://download.open.fda.gov/crl/CRL_BLA125842_20261120.pdf"
+    },
+    "cap_8k": {
+      "title": "Capricor regulatory update, Form 8-K",
+      "publisher": "Capricor Therapeutics / SEC",
+      "date": "2026-11-20",
+      "url": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926130730/capr-20261120x8k.htm"
     }
   },
   "updates": [
+    {
+      "date": "2026-11-20",
+      "title": "Deramiocel receives second FDA complete response letter",
+      "text": "FDA declined the resubmitted DMD application on clinical evidence and trial-conduct grounds. The previously stated conditional Becker expansion remains uncertain.",
+      "refs": [
+        "cap_crl2",
+        "cap_8k",
+        "cap_2026"
+      ]
+    },
     {
       "date": "2026-11-13",
       "title": "Sevasemten development stopped",
@@ -342,14 +364,17 @@
       "developer": "Capricor Therapeutics",
       "developerUrl": "https://www.capricor.com/",
       "group": "explicit",
-      "status": "planned",
-      "stage": "DMD Phase 3 / BLA review; BMD discovery",
+      "status": "setback",
+      "stage": "DMD Phase 3 / second CRL; BMD expansion uncertain",
       "tissue": "both",
-      "date": "2026-11-10",
+      "date": "2026-11-20",
       "refs": [
+        "cap_crl2",
+        "cap_8k",
         "cap_2026",
         "cap_fda",
-        "cap_crl"
+        "cap_crl",
+        "cap_trial"
       ],
       "trial": "NCT05126758",
       "claims": [
@@ -367,10 +392,17 @@
           ]
         },
         {
-          "text": "The DMD application is under FDA review with a November 22, 2026 target action date. The FDA previously raised efficacy concerns in a July 2025 complete response letter.",
+          "text": "On November 20, 2026, FDA declined approval of the resubmitted DMD application, citing trial-conduct deficiencies and insufficient evidence of effectiveness. Capricor confirmed receipt in its Form 8-K.",
           "refs": [
-            "cap_2026",
-            "cap_crl"
+            "cap_crl2",
+            "cap_8k"
+          ]
+        },
+        {
+          "text": "FDA's analysis of HOPE-3 found no statistically significant difference on prespecified upper-limb or cardiac efficacy endpoints. This is DMD evidence, not a Becker trial result.",
+          "refs": [
+            "cap_crl2",
+            "cap_trial"
           ]
         }
       ]
@@ -519,13 +551,13 @@
       "developer": "Cumberland Pharmaceuticals",
       "developerUrl": "https://www.cumberlandpharma.com/",
       "group": "shared",
-      "status": "active",
+      "status": "completed",
       "stage": "Phase 2 completed (DMD); NDA planned",
       "tissue": "cardiac",
       "date": "2026-11-10",
       "refs": [
-        "ife_news",
-        "ife_trial"
+        "ife_trial",
+        "ife_news"
       ],
       "trial": "NCT03340675",
       "claims": [
@@ -547,6 +579,12 @@
           "text": "Reported ejection-fraction improvement is sponsor-reported DMD evidence, not a demonstrated Becker treatment effect.",
           "refs": [
             "ife_news"
+          ]
+        },
+        {
+          "text": "The registry lists actual study completion on January 23, 2026, with 46 participants; the completed status was posted March 17, 2026.",
+          "refs": [
+            "ife_trial"
           ]
         }
       ]
@@ -1070,6 +1108,24 @@
             "myo_paper"
           ]
         }
+      ]
+    }
+  ],
+  "siteChanges": [
+    {
+      "date": "2026-12-11",
+      "title": "Deramiocel regulatory update and ifetroban status correction",
+      "text": "Recorded the second DMD complete response letter, corrected the completed ifetroban trial status, and introduced a separate website revision log. Other entries retain their prior evidence dates.",
+      "url": "https://github.com/jordanglassman/becker-therapeutics/tree/review/becker-update-2026-12-11",
+      "refs": [
+        "cap_crl2",
+        "cap_8k",
+        "cap_2026",
+        "ife_trial"
+      ],
+      "therapyIds": [
+        "deramiocel",
+        "ifetroban"
       ]
     }
   ]
