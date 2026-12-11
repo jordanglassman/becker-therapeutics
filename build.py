@@ -24,6 +24,11 @@ for source in catalog["sources"].values():
     assert source["url"].startswith("https://"), source
 for update in catalog["updates"]:
     assert update["refs"], "Unsourced news update"
+for update in catalog["updates"] + catalog.get("siteChanges", []):
+    assert update["refs"] and all(k in catalog["sources"] for k in update["refs"])
+for change in catalog.get("siteChanges", []):
+    assert change["url"].startswith("https://")
+    assert all(k in ids for k in change["therapyIds"])
 json_text = json.dumps(catalog, ensure_ascii=False, separators=(",", ":"))
 # Prevent closing the JSON script element via its data.
 json_text = json_text.replace("</", "<\\/")
