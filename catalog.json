@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-18",
   "version": "0.1",
   "sources": {
     "servier": {
@@ -271,9 +271,31 @@
       "publisher": "Capricor Therapeutics / SEC",
       "date": "2026-11-20",
       "url": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926130730/capr-20261120x8k.htm"
+    },
+    "cap_leadership_2026": {
+      "title": "Capricor announces leadership transition",
+      "publisher": "Capricor Therapeutics",
+      "date": "2026-12-14",
+      "url": "https://www.capricor.com/investors/news-events/press-releases/detail/364/capricor-therapeutics-announces-leadership-transition"
+    },
+    "cap_restructuring_2026": {
+      "title": "Form 8-K: December 9 restructuring decision (filed December 14)",
+      "publisher": "Capricor Therapeutics / SEC filing",
+      "date": "2026-12-14",
+      "url": "https://www.capricor.com/investors/sec-filings/all-sec-filings/content/0001104659-26-136785/capr-20261209x8k.htm"
     }
   },
   "updates": [
+    {
+      "date": "2026-12-14",
+      "title": "Capricor announces leadership transition and restructuring",
+      "text": "Following the second DMD complete response letter, Capricor changed leadership, disclosed substantial workforce reductions and stated its intent to seek a Type A FDA meeting. Becker expansion remains uncertain; no new BMD trial or efficacy data were announced.",
+      "refs": [
+        "cap_leadership_2026",
+        "cap_restructuring_2026",
+        "cap_2026"
+      ]
+    },
     {
       "date": "2026-11-20",
       "title": "Deramiocel receives second FDA complete response letter",
@@ -367,14 +389,16 @@
       "status": "setback",
       "stage": "DMD Phase 3 / second CRL; BMD expansion uncertain",
       "tissue": "both",
-      "date": "2026-11-20",
+      "date": "2026-12-14",
       "refs": [
         "cap_crl2",
         "cap_8k",
         "cap_2026",
         "cap_fda",
         "cap_crl",
-        "cap_trial"
+        "cap_trial",
+        "cap_leadership_2026",
+        "cap_restructuring_2026"
       ],
       "trial": "NCT05126758",
       "claims": [
@@ -403,6 +427,25 @@
           "refs": [
             "cap_crl2",
             "cap_trial"
+          ]
+        },
+        {
+          "text": "Capricor announced that CEO Linda Marbán resigned effective December 11 and Kristi Elliott became interim CEO. The company said it intended to request an FDA Type A meeting to discuss options following the second DMD complete response letter.",
+          "refs": [
+            "cap_leadership_2026"
+          ]
+        },
+        {
+          "text": "The company disclosed a restructuring planned to reduce its workforce by approximately 45% (140 employees), with projected annual savings of $13.5–14.5 million. It indicated that it would retain capabilities needed for deramiocel.",
+          "refs": [
+            "cap_restructuring_2026"
+          ]
+        },
+        {
+          "text": "The December announcement did not establish a new Becker trial or change the earlier conditional Becker expansion plan. The regulatory and corporate developments concern the DMD program, not new BMD efficacy evidence.",
+          "refs": [
+            "cap_leadership_2026",
+            "cap_2026"
           ]
         }
       ]
@@ -1112,6 +1155,20 @@
     }
   ],
   "siteChanges": [
+    {
+      "date": "2026-12-18",
+      "title": "Deramiocel sponsor and regulatory-path update",
+      "text": "Added the December 14 sponsor disclosures on leadership, restructuring and planned FDA discussions. The BMD status remains uncertain. No other therapy records were changed.",
+      "url": "https://github.com/jordanglassman/becker-therapeutics/tree/review/becker-update-2026-12-18",
+      "refs": [
+        "cap_leadership_2026",
+        "cap_restructuring_2026",
+        "cap_2026"
+      ],
+      "therapyIds": [
+        "deramiocel"
+      ]
+    },
     {
       "date": "2026-12-11",
       "title": "Deramiocel regulatory update and ifetroban status correction",
