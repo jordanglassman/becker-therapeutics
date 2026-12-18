@@ -1159,7 +1159,7 @@
       "date": "2026-12-18",
       "title": "Deramiocel sponsor and regulatory-path update",
       "text": "Added the December 14 sponsor disclosures on leadership, restructuring and planned FDA discussions. The BMD status remains uncertain. No other therapy records were changed.",
-      "url": "https://github.com/jordanglassman/becker-therapeutics/tree/review/becker-update-2026-12-18",
+      "url": "https://github.com/jordanglassman/becker-therapeutics/pull/2",
       "refs": [
         "cap_leadership_2026",
         "cap_restructuring_2026",
