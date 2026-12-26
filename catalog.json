@@ -416,7 +416,9 @@
       ],
       "therapyId": "stm",
       "whyBecker": "Cardiomyopathy is also relevant to Becker; the study tests a regenerative approach in Duchenne.",
-      "unknown": "No Becker enrollment, clinical benefit or Becker development plan has been established."
+      "unknown": "No Becker enrollment, clinical benefit or Becker development plan has been established.",
+      "newsType": "trial-progress",
+      "interpretation": "Open-label Phase 2; approximately 20 planned participants. First dosing is an operational milestone, not an outcome. With no concurrent control in the announced design, changes will be harder to attribute to STM-01. Safety, cardiac and skeletal outcomes have not been reported."
     },
     {
       "date": "2026-12-15",
@@ -427,7 +429,9 @@
       ],
       "therapyId": "forazapadin",
       "whyBecker": "Funding may help advance a muscle-regeneration approach with a potentially shared disease mechanism.",
-      "unknown": "Financing is conditional, not evidence of efficacy; no Becker trial is confirmed."
+      "unknown": "Financing is conditional, not evidence of efficacy; no Becker trial is confirmed.",
+      "newsType": "corporate",
+      "interpretation": "The announced facility provides conditional financing rather than trial evidence. Future funding tranches do not establish efficacy, clinical readiness or that a Becker trial will occur."
     },
     {
       "date": "2026-12-14",
@@ -440,7 +444,9 @@
       ],
       "therapyId": "deramiocel",
       "whyBecker": "The previously described Becker expansion depends on progress in Duchenne.",
-      "unknown": "No FDA meeting date, resolution of the regulatory issues or Becker trial is confirmed."
+      "unknown": "No FDA meeting date, resolution of the regulatory issues or Becker trial is confirmed.",
+      "newsType": "corporate",
+      "interpretation": "The leadership transition and workforce reductions concern the company’s ability to execute. Intent to seek FDA discussion is not a positive regulatory decision or new clinical evidence."
     },
     {
       "date": "2026-11-20",
@@ -449,11 +455,14 @@
       "refs": [
         "cap_crl2",
         "cap_8k",
-        "cap_2026"
+        "cap_2026",
+        "cap_trial"
       ],
       "therapyId": "deramiocel",
       "whyBecker": "The regulatory setback affects the proposed route to Becker development.",
-      "unknown": "No approval or confirmed Becker launch timeline."
+      "unknown": "No approval or confirmed Becker launch timeline.",
+      "newsType": "regulatory",
+      "interpretation": "The FDA identified both conduct problems and insufficient evidence of effectiveness in Duchenne, independent of those conduct concerns. Prespecified efficacy endpoints did not show significant differences in FDA’s review. A regulatory rejection is not a Becker result, but it undermines the proposed expansion path."
     },
     {
       "date": "2026-11-13",
@@ -464,7 +473,9 @@
       ],
       "therapyId": "sevasemten",
       "whyBecker": "This ends a major directly applicable Becker clinical-development program.",
-      "unknown": "No further development plan has been announced."
+      "unknown": "No further development plan has been announced.",
+      "newsType": "clinical-results",
+      "interpretation": "The pivotal study failed its prespecified functional primary endpoint (North Star Ambulatory Assessment) and secondary endpoints. Earlier encouraging signals do not outweigh a failed pivotal test of function. The announcement is topline; effect sizes and detailed subgroup analyses are not established by this card."
     },
     {
       "date": "2026-11-12",
@@ -475,7 +486,9 @@
       ],
       "therapyId": "forazapadin",
       "whyBecker": "The MRI endpoint may help establish whether the proposed muscle-regeneration approach merits further investigation.",
-      "unknown": "Results in Duchenne may not translate to Becker; there is no confirmed Becker study."
+      "unknown": "Results in Duchenne may not translate to Becker; there is no confirmed Becker study.",
+      "newsType": "trial-design",
+      "interpretation": "MRI fat fraction measures muscle composition, not what a person can physically do. This update concerns endpoint selection in a Duchenne Phase 2 study with 53 enrolled, not an efficacy result. Even a favorable MRI difference would require interpretation alongside functional measures, safety and study design."
     },
     {
       "date": "2026-11-10",
@@ -486,7 +499,9 @@
       ],
       "therapyId": "deramiocel",
       "whyBecker": "The sponsor explicitly identified Becker as a possible expansion population.",
-      "unknown": "Expansion was conditional, not an enrolled or scheduled Becker study."
+      "unknown": "Expansion was conditional, not an enrolled or scheduled Becker study.",
+      "newsType": "development-plan",
+      "interpretation": "Conditional sponsor intent is a development statement, not a clinical study. No sample, comparator, endpoints or Becker results were announced."
     },
     {
       "date": "2026-11-05",
@@ -498,7 +513,9 @@
       ],
       "therapyId": "ker065",
       "whyBecker": "The sponsor identifies Becker as a potential application of the muscle-directed mechanism.",
-      "unknown": "No Becker clinical efficacy or confirmed trial schedule."
+      "unknown": "No Becker clinical efficacy or confirmed trial schedule.",
+      "newsType": "trial-progress",
+      "interpretation": "First dosing establishes that a Duchenne clinical study is underway. The announcement contains no Phase 2 efficacy result or statistically tested treatment effect; Becker is a proposed application, not an enrolled cohort."
     }
   ],
   "drugs": [
@@ -539,7 +556,23 @@
           ]
         }
       ],
-      "momentum": "active"
+      "momentum": "active",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "biomarker"
+          ],
+          "population": "Duchenne",
+          "design": "Early human cohort; sponsor-reported",
+          "status": "signal",
+          "finding": "Sponsor reported 3.5–5.3× sarcolemmal utrophin changes.",
+          "limits": "Biological activity is not proof of greater strength, mobility or slower progression; no Becker data.",
+          "refs": [
+            "ract_data",
+            "ract_trial"
+          ]
+        }
+      ]
     },
     {
       "id": "deramiocel",
@@ -611,7 +644,24 @@
           ]
         }
       ],
-      "momentum": "setback"
+      "momentum": "setback",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "function",
+            "biomarker"
+          ],
+          "population": "Duchenne",
+          "design": "Phase 3; FDA review of controlled HOPE-3",
+          "status": "negative",
+          "finding": "FDA found no statistically significant difference on prespecified upper-limb or cardiac efficacy endpoints.",
+          "limits": "FDA identified study-conduct deficiencies compromising reliability and insufficient efficacy evidence. This does not test Becker.",
+          "refs": [
+            "cap_crl2",
+            "cap_trial"
+          ]
+        }
+      ]
     },
     {
       "id": "ker065",
@@ -657,7 +707,24 @@
         }
       ],
       "trial": "NCT07704099",
-      "momentum": "awaiting"
+      "momentum": "awaiting",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "unreported"
+          ],
+          "population": "Duchenne",
+          "design": "Phase 2 study underway; sponsor update",
+          "status": "no-result",
+          "finding": "First dosing reported; initial results awaited.",
+          "limits": "A Becker rationale and trial initiation establish neither efficacy nor a Becker clinical study.",
+          "refs": [
+            "ker_news",
+            "ker_pres",
+            "ker_study_id"
+          ]
+        }
+      ]
     },
     {
       "id": "givi",
@@ -688,7 +755,23 @@
           ]
         }
       ],
-      "momentum": "prospective"
+      "momentum": "prospective",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "preclinical"
+          ],
+          "population": "Preclinical",
+          "design": "Sponsor-described preclinical program",
+          "status": "preclinical",
+          "finding": "Myogenic progenitors intended to form skeletal muscle.",
+          "limits": "No human Becker outcome reported. Orphan designation does not establish clinical benefit.",
+          "refs": [
+            "givi_fda",
+            "givi_pipe"
+          ]
+        }
+      ]
     },
     {
       "id": "forazapadin",
@@ -746,7 +829,23 @@
         }
       ],
       "trial": "NCT07287189",
-      "momentum": "awaiting"
+      "momentum": "awaiting",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "unreported"
+          ],
+          "population": "Duchenne",
+          "design": "Phase 2 BASECAMP; 53 participants enrolled",
+          "status": "no-result",
+          "finding": "MRI muscle fat fraction selected as primary endpoint; results awaited.",
+          "limits": "Endpoint selection and enrollment are not results. MRI is a structural biomarker, not direct proof of functional benefit; no Becker trial confirmed.",
+          "refs": [
+            "sat_news",
+            "sat_studies"
+          ]
+        }
+      ]
     },
     {
       "id": "stm",
@@ -798,7 +897,23 @@
         }
       ],
       "trial": "NCT07994363",
-      "momentum": "active"
+      "momentum": "active",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "unreported"
+          ],
+          "population": "Duchenne",
+          "design": "Open-label Phase 2; about 20 planned participants",
+          "status": "no-result",
+          "finding": "First dosing; safety and skeletal/cardiac measures planned.",
+          "limits": "No comparator group in the announced design; no efficacy result yet. Planned cardiac measures are not demonstrated clinical benefit.",
+          "refs": [
+            "stm_dose_2026",
+            "stm_registry_2026"
+          ]
+        }
+      ]
     },
     {
       "id": "ifetroban",
@@ -844,7 +959,23 @@
           ]
         }
       ],
-      "momentum": "prospective"
+      "momentum": "prospective",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "biomarker"
+          ],
+          "population": "Duchenne",
+          "design": "Phase 2; 46 participants; sponsor-reported results",
+          "status": "signal",
+          "finding": "Sponsor reported ejection-fraction improvement and plans an NDA with external natural-history comparisons.",
+          "limits": "Cardiac imaging/function measures are intermediate outcomes; FDA raised comparator and endpoint concerns. No Becker-specific effect.",
+          "refs": [
+            "ife_news",
+            "ife_trial"
+          ]
+        }
+      ]
     },
     {
       "id": "txa127",
@@ -893,7 +1024,25 @@
           ]
         }
       ],
-      "momentum": "unconfirmed"
+      "momentum": "unconfirmed",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "unreported"
+          ],
+          "population": "Duchenne",
+          "design": "Phase 2 registry; stale status",
+          "status": "no-result",
+          "finding": "First dosing announced; no verified results in cited sources.",
+          "limits": "Outdated registry information does not establish discontinuation or efficacy.",
+          "refs": [
+            "txa_news",
+            "txa_trial",
+            "txa_status_2026",
+            "txa_reporting_2026"
+          ]
+        }
+      ]
     },
     {
       "id": "srd",
@@ -926,7 +1075,23 @@
           ]
         }
       ],
-      "momentum": "active"
+      "momentum": "active",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "unreported"
+          ],
+          "population": "Duchenne",
+          "design": "Phase 1b registry",
+          "status": "no-result",
+          "finding": "Cardiac-targeted gene delivery under evaluation.",
+          "limits": "Trial registration and mechanistic rationale do not establish benefit or Becker eligibility.",
+          "refs": [
+            "srd_trial",
+            "srd_nih"
+          ]
+        }
+      ]
     },
     {
       "id": "canakinumab",
@@ -964,7 +1129,23 @@
           ]
         }
       ],
-      "momentum": "unconfirmed"
+      "momentum": "unconfirmed",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "unreported"
+          ],
+          "population": "Duchenne",
+          "design": "Phase 1/2 registry; stale status",
+          "status": "no-result",
+          "finding": "Early clinical study listed; current status uncertain.",
+          "limits": "No Becker result or confirmed current efficacy result in cited record.",
+          "refs": [
+            "cana_trial",
+            "cana_status"
+          ]
+        }
+      ]
     },
     {
       "id": "sglt2",
@@ -1001,7 +1182,23 @@
           ]
         }
       ],
-      "momentum": "historical"
+      "momentum": "historical",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "biomarker"
+          ],
+          "population": "Mixed muscular dystrophies (includes Becker)",
+          "design": "Retrospective cohorts; 24 (8 Becker) and 80 pooled",
+          "status": "uncertain",
+          "finding": "Cardiac measures assessed in treated cohorts.",
+          "limits": "Concurrent treatments, nonrandomized design and pooled diagnoses prevent separate causal Becker efficacy inference.",
+          "refs": [
+            "sglt_paper",
+            "sglt_action_2026"
+          ]
+        }
+      ]
     },
     {
       "id": "vamorolone",
@@ -1039,7 +1236,23 @@
           ]
         }
       ],
-      "momentum": "completed"
+      "momentum": "completed",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "safety"
+          ],
+          "population": "Becker",
+          "design": "Randomized placebo-controlled Phase 2; 46 participants",
+          "status": "safety-only",
+          "finding": "Primary objectives focused on safety and tolerability; exploratory efficacy measures.",
+          "limits": "The registry results do not establish a clinically meaningful Becker effect; Duchenne approval is not Becker efficacy.",
+          "refs": [
+            "vamo_trial",
+            "vamo_approval"
+          ]
+        }
+      ]
     },
     {
       "id": "epm01",
@@ -1081,7 +1294,23 @@
           ]
         }
       ],
-      "momentum": "historical"
+      "momentum": "historical",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "unreported"
+          ],
+          "population": "Becker / Becker-like",
+          "design": "Open-label dose-escalation Phase 1",
+          "status": "no-result",
+          "finding": "Study completed; no controlled efficacy result identified.",
+          "limits": "Early uncontrolled study and orphan designation do not establish clinical benefit.",
+          "refs": [
+            "epm_trial",
+            "epm_fda"
+          ]
+        }
+      ]
     },
     {
       "id": "minus-epi",
@@ -1121,7 +1350,22 @@
           ]
         }
       ],
-      "momentum": "historical"
+      "momentum": "historical",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "biomarker"
+          ],
+          "population": "Becker",
+          "design": "Open-label eight-week pilot; 7 adults",
+          "status": "signal",
+          "finding": "Short-term mitochondrial and regeneration biomarker changes reported.",
+          "limits": "Small uncontrolled study, short follow-up and surrogate measures cannot establish durable functional benefit.",
+          "refs": [
+            "neg_epi"
+          ]
+        }
+      ]
     },
     {
       "id": "givinostat",
@@ -1162,7 +1406,23 @@
           ]
         }
       ],
-      "momentum": "historical"
+      "momentum": "historical",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "biomarker",
+            "function"
+          ],
+          "population": "Becker",
+          "design": "Randomized double-blind placebo-controlled; 51 enrolled, 12 months",
+          "status": "mixed",
+          "finding": "Primary muscle fibrosis endpoint failed (p=0.8282); MRI fat fraction favored treatment, but no functional benefit established.",
+          "limits": "Baseline imbalance and secondary biomarker findings warrant caution; a favorable imaging measure does not establish meaningful functional benefit.",
+          "refs": [
+            "givi_paper"
+          ]
+        }
+      ]
     },
     {
       "id": "sevasemten",
@@ -1203,7 +1463,22 @@
         }
       ],
       "trial": "NCT05291091",
-      "momentum": "discontinued"
+      "momentum": "discontinued",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "function"
+          ],
+          "population": "Becker",
+          "design": "Pivotal GRAND CANYON; sponsor-reported topline",
+          "status": "negative",
+          "finding": "No statistically significant benefit on primary North Star Ambulatory Assessment endpoint; secondary endpoints not met.",
+          "limits": "The pivotal functional result takes precedence over earlier encouraging signals when judging demonstrated efficacy. Studies discontinued; no new plan announced.",
+          "refs": [
+            "servier"
+          ]
+        }
+      ]
     },
     {
       "id": "metformin",
@@ -1234,7 +1509,22 @@
           ]
         }
       ],
-      "momentum": "historical"
+      "momentum": "historical",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "unreported"
+          ],
+          "population": "Becker",
+          "design": "Open-label Phase 2 pilot; 20 adults",
+          "status": "no-result",
+          "finding": "Historical completed trial of metformin, L-citrulline and combination.",
+          "limits": "The cited record does not provide randomized long-term disease-modification evidence.",
+          "refs": [
+            "met_trial"
+          ]
+        }
+      ]
     },
     {
       "id": "tadalafil",
@@ -1259,7 +1549,22 @@
           ]
         }
       ],
-      "momentum": "historical"
+      "momentum": "historical",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "unreported"
+          ],
+          "population": "Becker",
+          "design": "Clinical study record",
+          "status": "no-result",
+          "finding": "Studied exercise-associated muscle blood-flow regulation.",
+          "limits": "The cited record does not establish a durable functional or disease-modifying effect.",
+          "refs": [
+            "tad_trial"
+          ]
+        }
+      ]
     },
     {
       "id": "sildenafil",
@@ -1290,7 +1595,37 @@
           ]
         }
       ],
-      "momentum": "historical"
+      "momentum": "historical",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "function",
+            "biomarker"
+          ],
+          "population": "Becker",
+          "design": "Controlled clinical trial",
+          "status": "negative",
+          "finding": "No improvement in blood flow, maximal work or cardiac function.",
+          "limits": "The measured endpoints did not establish benefit.",
+          "refs": [
+            "sil_paper"
+          ]
+        },
+        {
+          "types": [
+            "safety",
+            "biomarker"
+          ],
+          "population": "Mixed Duchenne / Becker",
+          "design": "Cardiomyopathy trial stopped early",
+          "status": "negative",
+          "finding": "Greater ventricular-volume worsening in the sildenafil group; between-group efficacy not established.",
+          "limits": "Early stopping and mixed diagnoses limit interpretation; worsening is a safety concern, not a Becker-specific effect estimate.",
+          "refs": [
+            "sil_card"
+          ]
+        }
+      ]
     },
     {
       "id": "sodium-nitrate",
@@ -1323,7 +1658,23 @@
           ]
         }
       ],
-      "momentum": "historical"
+      "momentum": "historical",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "biomarker"
+          ],
+          "population": "Becker",
+          "design": "Small acute physiological studies",
+          "status": "signal",
+          "finding": "Acute restoration of exercise-related muscle perfusion regulation reported.",
+          "limits": "Short-term physiological response is not evidence of durable functional improvement or altered disease progression.",
+          "refs": [
+            "nit_paper",
+            "nit_trial"
+          ]
+        }
+      ]
     },
     {
       "id": "follistatin",
@@ -1356,7 +1707,23 @@
           ]
         }
       ],
-      "momentum": "historical"
+      "momentum": "historical",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "function"
+          ],
+          "population": "Becker",
+          "design": "Small Phase 1/2a study",
+          "status": "signal",
+          "finding": "Variable six-minute walk distance changes reported.",
+          "limits": "Early small study does not establish durable, reproducible clinical benefit.",
+          "refs": [
+            "foll_trial",
+            "foll_paper"
+          ]
+        }
+      ]
     },
     {
       "id": "crd007",
@@ -1394,7 +1761,22 @@
           ]
         }
       ],
-      "momentum": "historical"
+      "momentum": "historical",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "unreported"
+          ],
+          "population": "Mixed Duchenne / Becker / carriers",
+          "design": "Open-label Phase 2 registry",
+          "status": "no-result",
+          "finding": "Study completed; no efficacy conclusion established in cited record.",
+          "limits": "A completed mixed-population trial is not evidence of a separate Becker treatment effect.",
+          "refs": [
+            "crd_trial"
+          ]
+        }
+      ]
     },
     {
       "id": "myo029",
@@ -1424,7 +1806,22 @@
           ]
         }
       ],
-      "momentum": "historical"
+      "momentum": "historical",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "function"
+          ],
+          "population": "Mixed muscular dystrophies (includes Becker)",
+          "design": "Placebo-controlled Phase 1/2",
+          "status": "negative",
+          "finding": "Exploratory strength and functional outcomes did not improve.",
+          "limits": "Not powered to demonstrate efficacy; mixed diagnoses limit Becker-specific conclusions.",
+          "refs": [
+            "myo_paper"
+          ]
+        }
+      ]
     },
     {
       "id": "prednisone",
@@ -1458,7 +1855,36 @@
         }
       ],
       "trial": "NCT04054375",
-      "momentum": "historical"
+      "momentum": "historical",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "unreported"
+          ],
+          "population": "Mixed muscular dystrophies (1 Becker)",
+          "design": "Open-label weekly prednisone; 20 participants",
+          "status": "no-result",
+          "finding": "Study included one person with Becker.",
+          "limits": "A single Becker participant and uncontrolled design cannot establish Becker-specific efficacy.",
+          "refs": [
+            "pred_weekly_trial",
+            "pred_weekly_paper"
+          ]
+        },
+        {
+          "types": [
+            "function"
+          ],
+          "population": "Mixed Duchenne / Becker",
+          "design": "Randomized double-blind crossover; 41 boys",
+          "status": "signal",
+          "finding": "Reported findings consistent with preserved or improved muscle function.",
+          "limits": "The abstract does not quantify a separate Becker treatment effect.",
+          "refs": [
+            "pred_1995"
+          ]
+        }
+      ]
     },
     {
       "id": "ace-inhibitors",
@@ -1490,7 +1916,36 @@
         }
       ],
       "trial": "NCT02432885",
-      "momentum": "historical"
+      "momentum": "historical",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "clinical",
+            "biomarker"
+          ],
+          "population": "Becker",
+          "design": "Retrospective registry; 51 earlier-treated vs 34 later-treated",
+          "status": "signal",
+          "finding": "Earlier initiation associated with fewer heart failure hospitalizations and less progression to severe systolic dysfunction.",
+          "limits": "Clinical events are patient-relevant, but nonrandomized comparisons are subject to confounding; association is not proof of causation.",
+          "refs": [
+            "ace_bmd_2021"
+          ]
+        },
+        {
+          "types": [
+            "biomarker"
+          ],
+          "population": "Mixed dystrophinopathies",
+          "design": "Randomized study",
+          "status": "uncertain",
+          "finding": "Myocardial fibrosis progression evaluated.",
+          "limits": "Pooled findings do not establish a separate Becker treatment effect.",
+          "refs": [
+            "ace_fibrosis_2016"
+          ]
+        }
+      ]
     },
     {
       "id": "resveratrol",
@@ -1520,7 +1975,23 @@
           ]
         }
       ],
-      "momentum": "historical"
+      "momentum": "historical",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "function",
+            "safety"
+          ],
+          "population": "Mixed muscular dystrophies (4 Becker)",
+          "design": "Uncontrolled Phase 2a; 11 participants; 24 weeks",
+          "status": "signal",
+          "finding": "Pooled motor-function scores improved; diarrhea and abdominal pain reported.",
+          "limits": "Small uncontrolled mixed cohort does not establish causal or Becker-specific efficacy.",
+          "refs": [
+            "resveratrol_2020"
+          ]
+        }
+      ]
     }
   ],
   "siteChanges": [
