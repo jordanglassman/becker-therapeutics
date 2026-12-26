@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-25",
   "version": "0.1",
   "sources": {
     "servier": {
@@ -283,9 +283,140 @@
       "publisher": "Capricor Therapeutics / SEC filing",
       "date": "2026-12-14",
       "url": "https://www.capricor.com/investors/sec-filings/all-sec-filings/content/0001104659-26-136785/capr-20261209x8k.htm"
+    },
+    "stm_dose_2026": {
+      "title": "Secretome community letter: first THRIVE-2 participant dosed",
+      "publisher": "Secretome Therapeutics / Jett Foundation",
+      "date": "2026-12-18",
+      "url": "https://www.jettfoundation.org/duchenne-news/first-participant-dosed-in-secretome-therapeutics-phase-2-clinical-study-thrive-2/"
+    },
+    "stm_registry_2026": {
+      "title": "THRIVE-2 sponsor-submitted registry record (mirror)",
+      "publisher": "ClinicalTrials.gov / ICH GCP",
+      "date": "2026-12-07",
+      "url": "https://ichgcp.net/clinical-trials-registry/NCT07994363"
+    },
+    "sat_finance_2026": {
+      "title": "Satellos announces conditional senior secured debt facility",
+      "publisher": "Satellos Bioscience",
+      "date": "2026-12-15",
+      "url": "https://ir.satellos.com/news/news-details/2026/Satellos-Announces-Up-to-US60-Million-Senior-Secured-Debt-Facility-with-Hercules-Capital-Inc-/default.aspx"
+    },
+    "sat_studies": {
+      "title": "BASECAMP and TRAILHEAD study descriptions and registry identifiers",
+      "publisher": "Satellos Bioscience",
+      "date": "undated",
+      "url": "https://satellos.com/patients/"
+    },
+    "sglt_action_2026": {
+      "title": "Use of SGLT2 inhibitors in dystrophin deficient cardiomyopathy: ACTION registry",
+      "publisher": "Pediatric Cardiology / Harris et al.",
+      "date": "2026-08-01",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42541550/"
+    },
+    "txa_status_2026": {
+      "title": "TXA127 registry status and update date (registry-derived)",
+      "publisher": "Trialant / ClinicalTrials.gov",
+      "date": "2024-01-23",
+      "url": "https://www.trialant.com/studies/NCT06013839"
+    },
+    "txa_reporting_2026": {
+      "title": "TXA127 registry reporting status",
+      "publisher": "FDAAA TrialsTracker",
+      "date": "undated",
+      "url": "https://fdaaa.trialstracker.net/trial/NCT06013839/"
+    },
+    "ker_study_id": {
+      "title": "Rinvatercept first dosing and Phase 2 trial identifier",
+      "publisher": "Keros Therapeutics / SEC filing",
+      "date": "2026-09-28",
+      "url": "https://ir.kerostx.com/node/11306/html"
+    },
+    "seva_canyon_site": {
+      "title": "CANYON / GRAND CANYON trial identifier",
+      "publisher": "Kennedy Krieger Institute",
+      "date": "undated",
+      "url": "https://www.kennedykrieger.org/patient-care/centers-and-programs/center-for-genetic-muscle-disorders/research-initiatives"
+    },
+    "seva_mesa_site": {
+      "title": "MESA extension listing",
+      "publisher": "UC Davis",
+      "date": "2026-09-15",
+      "url": "https://clinicaltrials.ucdavis.edu/trial/NCT06066580"
+    },
+    "pred_weekly_trial": {
+      "title": "Weekly steroids in muscular dystrophy: posted results",
+      "publisher": "ClinicalTrials.gov / Northwestern University",
+      "date": "2023-09-21",
+      "url": "https://clinicaltrials.gov/study/NCT04054375?tab=results"
+    },
+    "pred_weekly_paper": {
+      "title": "Exploratory trial of once-weekly prednisone in Becker and limb-girdle muscular dystrophy",
+      "publisher": "Journal of Neuromuscular Diseases",
+      "date": "2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9028668/"
+    },
+    "pred_1995": {
+      "title": "Low-dose prednisolone in Duchenne and Becker muscular dystrophy",
+      "publisher": "Neuromuscular Disorders",
+      "date": "1995-05",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7633189/"
+    },
+    "ace_bmd_2021": {
+      "title": "Improved cardiac outcomes by early ACE inhibitor treatment in Becker",
+      "publisher": "Journal of Neuromuscular Diseases",
+      "date": "2021",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8385526/"
+    },
+    "ace_fibrosis_2016": {
+      "title": "Myocardial fibrosis progression in Duchenne and Becker: randomized trial",
+      "publisher": "JAMA Cardiology / PubMed",
+      "date": "2016-12",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27926769/"
+    },
+    "resveratrol_2020": {
+      "title": "Resveratrol in muscular dystrophies: open-label Phase IIa study",
+      "publisher": "Scientific Reports",
+      "date": "2020-11-25",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7688653/"
+    },
+    "vamo_approval": {
+      "title": "AGAMREE original DMD indication and FDA approval",
+      "publisher": "U.S. FDA",
+      "date": "2023-10-26",
+      "url": "https://www.fda.gov/drugs/drug-trials-snapshots/drug-trials-snapshots-agamree"
+    },
+    "givinostat_approval": {
+      "title": "FDA approval of givinostat for DMD",
+      "publisher": "U.S. FDA",
+      "date": "2024-03-21",
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-nonsteroidal-treatment-duchenne-muscular-dystrophy"
+    },
+    "givinostat_label_2026": {
+      "title": "DUVYZAT prescribing information",
+      "publisher": "DailyMed / Italfarmaco",
+      "date": "2026-12-17",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a28a3db-7880-4ac2-a2f2-2b4e362aafb6"
     }
   },
   "updates": [
+    {
+      "date": "2026-12-18",
+      "title": "STM-01: first THRIVE-2 participant dosed",
+      "text": "Secretome announced first dosing in its Phase 2 DMD study. No BMD enrollment or efficacy result was announced.",
+      "refs": [
+        "stm_dose_2026",
+        "stm_registry_2026"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "title": "Satellos announces conditional financing",
+      "text": "Satellos announced a debt facility of up to US$60 million to support forazapadin development, with further advances conditional. No Becker trial was announced.",
+      "refs": [
+        "sat_finance_2026"
+      ]
+    },
     {
       "date": "2026-12-14",
       "title": "Capricor announces leadership transition and restructuring",
@@ -337,6 +468,14 @@
       "refs": [
         "ker_news",
         "ker_pres"
+      ]
+    },
+    {
+      "date": "2026-08-01",
+      "title": "Additional SGLT2 inhibitor registry study published",
+      "text": "A retrospective ACTION registry analysis described SGLT2 inhibitor use in 80 dystrophin-deficient cardiomyopathy patients. Pooled observations do not establish BMD-specific efficacy.",
+      "refs": [
+        "sglt_action_2026"
       ]
     }
   ],
@@ -463,7 +602,8 @@
       "date": "2026-11-05",
       "refs": [
         "ker_pres",
-        "ker_news"
+        "ker_news",
+        "ker_study_id"
       ],
       "claims": [
         {
@@ -484,8 +624,15 @@
           "refs": [
             "ker_news"
           ]
+        },
+        {
+          "text": "The sponsor filing identifies the Phase 2 DMD study as NCT07704099.",
+          "refs": [
+            "ker_study_id"
+          ]
         }
-      ]
+      ],
+      "trial": "NCT07704099"
     },
     {
       "id": "givi",
@@ -527,9 +674,11 @@
       "status": "active",
       "stage": "Phase 2 (DMD)",
       "tissue": "skeletal",
-      "date": "2026-11-12",
+      "date": "2026-12-15",
       "refs": [
-        "sat_news"
+        "sat_news",
+        "sat_finance_2026",
+        "sat_studies"
       ],
       "claims": [
         {
@@ -549,8 +698,27 @@
           "refs": [
             "sat_news"
           ]
+        },
+        {
+          "text": "On December 15, Satellos announced a secured debt facility of up to US$60 million, with US$10 million expected initially and further advances conditional. Its stated drug development focus remains DMD and FSHD; the financing is not clinical efficacy evidence or an announced Becker program.",
+          "refs": [
+            "sat_finance_2026"
+          ]
+        },
+        {
+          "text": "The sponsor lists BASECAMP (NCT07287189) as active but not recruiting and TRAILHEAD (NCT06867107) as recruiting. Both are DMD trials.",
+          "refs": [
+            "sat_studies"
+          ]
+        },
+        {
+          "text": "The November 12 sponsor update anticipated 12-month TRAILHEAD results from four previously treated adults by year-end 2026 and BASECAMP topline results in Q1 2027.",
+          "refs": [
+            "sat_news"
+          ]
         }
-      ]
+      ],
+      "trial": "NCT07287189"
     },
     {
       "id": "stm",
@@ -560,11 +728,13 @@
       "developerUrl": "https://www.secretometx.com/",
       "group": "shared",
       "status": "active",
-      "stage": "Phase 2 (DMD)",
+      "stage": "Phase 2 recruiting (DMD)",
       "tissue": "both",
-      "date": "2026-09-29",
+      "date": "2026-12-18",
       "refs": [
-        "stm_news"
+        "stm_news",
+        "stm_dose_2026",
+        "stm_registry_2026"
       ],
       "claims": [
         {
@@ -584,8 +754,22 @@
           "refs": [
             "stm_news"
           ]
+        },
+        {
+          "text": "On December 18, 2026, Secretome announced first dosing in THRIVE-2, an open-label Phase 2 DMD study expected to enroll approximately 20 participants. The study assesses safety, skeletal muscle and cardiac function. No BMD enrollment or efficacy results were announced.",
+          "refs": [
+            "stm_dose_2026",
+            "stm_registry_2026"
+          ]
+        },
+        {
+          "text": "The registry record dated December 7 lists recruitment, eligibility from age eight, and left ventricular ejection fraction as a cardiac efficacy measure.",
+          "refs": [
+            "stm_registry_2026"
+          ]
         }
-      ]
+      ],
+      "trial": "NCT07994363"
     },
     {
       "id": "ifetroban",
@@ -639,13 +823,15 @@
       "developer": "Constant Therapeutics",
       "developerUrl": "https://www.constanttherapeutics.com/",
       "group": "shared",
-      "status": "active",
-      "stage": "Phase 2 (DMD)",
+      "status": "stale",
+      "stage": "Phase 2 (DMD; current status unknown)",
       "tissue": "cardiac",
       "date": "2024-03-03",
       "refs": [
         "txa_news",
-        "txa_trial"
+        "txa_trial",
+        "txa_status_2026",
+        "txa_reporting_2026"
       ],
       "trial": "NCT06013839",
       "claims": [
@@ -667,6 +853,13 @@
           "text": "No Becker enrollment is established by these sources.",
           "refs": [
             "txa_trial"
+          ]
+        },
+        {
+          "text": "Registry-derived listings indicate outdated recruitment information, with the last posted update in January 2024. FDAAA TrialsTracker lists results as overdue. Neither source establishes discontinuation.",
+          "refs": [
+            "txa_status_2026",
+            "txa_reporting_2026"
           ]
         }
       ]
@@ -750,9 +943,10 @@
       "status": "observational",
       "stage": "Retrospective BMD cohort",
       "tissue": "cardiac",
-      "date": "2026-04-01",
+      "date": "2026-08-01",
       "refs": [
-        "sglt_paper"
+        "sglt_paper",
+        "sglt_action_2026"
       ],
       "claims": [
         {
@@ -765,6 +959,12 @@
           "text": "Changes in cardiac measures were assessed across mixed diagnoses with concurrent treatment changes; the study does not establish Becker-specific efficacy.",
           "refs": [
             "sglt_paper"
+          ]
+        },
+        {
+          "text": "An additional retrospective ACTION registry publication dated August 1, 2026 described 80 patients receiving SGLT2 inhibitors for dystrophin-deficient cardiomyopathy. The pooled observations do not establish a separate BMD treatment effect.",
+          "refs": [
+            "sglt_action_2026"
           ]
         }
       ]
@@ -781,7 +981,8 @@
       "tissue": "skeletal",
       "date": "2026-09-15",
       "refs": [
-        "vamo_trial"
+        "vamo_trial",
+        "vamo_approval"
       ],
       "trial": "NCT05166109",
       "claims": [
@@ -795,6 +996,12 @@
           "text": "Primary objectives focused on safety and tolerability, with exploratory efficacy measures. Published registry data do not establish clinically meaningful Becker efficacy.",
           "refs": [
             "vamo_trial"
+          ]
+        },
+        {
+          "text": "FDA approved vamorolone for DMD in October 2023; the DMD indication does not establish approval or efficacy in Becker.",
+          "refs": [
+            "vamo_approval"
           ]
         }
       ]
@@ -892,7 +1099,9 @@
       "date": "2023-01-30",
       "refs": [
         "givi_paper",
-        "givi_trial"
+        "givi_trial",
+        "givinostat_approval",
+        "givinostat_label_2026"
       ],
       "trial": "NCT03238235",
       "claims": [
@@ -906,6 +1115,13 @@
           "text": "MRI fat-fraction differences favored givinostat, but no functional benefit was established in this study.",
           "refs": [
             "givi_paper"
+          ]
+        },
+        {
+          "text": "FDA approved givinostat for DMD in March 2024. The cited prescribing information lists DMD, not BMD, as the indication.",
+          "refs": [
+            "givinostat_approval",
+            "givinostat_label_2026"
           ]
         }
       ]
@@ -922,7 +1138,9 @@
       "tissue": "skeletal",
       "date": "2026-11-13",
       "refs": [
-        "servier"
+        "servier",
+        "seva_canyon_site",
+        "seva_mesa_site"
       ],
       "claims": [
         {
@@ -936,8 +1154,17 @@
           "refs": [
             "servier"
           ]
+        },
+        {
+          "text": "CANYON and GRAND CANYON are registered under NCT05291091. The MESA extension (NCT06066580) appears in an older UC Davis listing by invitation; that listing does not overturn the November discontinuation announcement.",
+          "refs": [
+            "seva_canyon_site",
+            "seva_mesa_site",
+            "servier"
+          ]
         }
-      ]
+      ],
+      "trial": "NCT05291091"
     },
     {
       "id": "metformin",
@@ -1152,9 +1379,142 @@
           ]
         }
       ]
+    },
+    {
+      "id": "prednisone",
+      "name": "Prednisone / prednisolone",
+      "alias": "glucocorticoids",
+      "developer": "Northwestern University / clinical investigators",
+      "developerUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9028668/",
+      "group": "direct",
+      "status": "completed",
+      "stage": "Historical Phase 2 (mixed MD)",
+      "tissue": "skeletal",
+      "date": "2023-09-21",
+      "refs": [
+        "pred_weekly_trial",
+        "pred_weekly_paper",
+        "pred_1995"
+      ],
+      "claims": [
+        {
+          "text": "The completed open-label weekly-prednisone study enrolled 20 participants, including one with Becker and 19 with limb-girdle muscular dystrophy. The uncontrolled design and single BMD participant do not establish BMD-specific efficacy.",
+          "refs": [
+            "pred_weekly_trial",
+            "pred_weekly_paper"
+          ]
+        },
+        {
+          "text": "A 1995 randomized double-blind crossover study of 41 boys with DMD or BMD reported findings consistent with preserved or improved muscle function on prednisolone; the abstract does not quantify a separate BMD treatment effect.",
+          "refs": [
+            "pred_1995"
+          ]
+        }
+      ],
+      "trial": "NCT04054375"
+    },
+    {
+      "id": "ace-inhibitors",
+      "name": "ACE inhibitors",
+      "alias": "renin-angiotensin system inhibition",
+      "developer": "Clinical investigators",
+      "developerUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8385526/",
+      "group": "direct",
+      "status": "observational",
+      "stage": "Historical BMD cohort; mixed dystrophinopathy research",
+      "tissue": "cardiac",
+      "date": "2021-03-29",
+      "refs": [
+        "ace_bmd_2021",
+        "ace_fibrosis_2016"
+      ],
+      "claims": [
+        {
+          "text": "A retrospective BMD registry analysis compared 51 earlier-treated and 34 later-treated patients with mildly reduced ejection fraction. Earlier ACE inhibitor initiation was associated with fewer heart failure hospitalizations and less progression to severe systolic dysfunction. The nonrandomized comparison is subject to confounding.",
+          "refs": [
+            "ace_bmd_2021"
+          ]
+        },
+        {
+          "text": "A separate randomized mixed-dystrophinopathy study evaluated myocardial fibrosis progression; the pooled findings do not establish a separate BMD treatment effect.",
+          "refs": [
+            "ace_fibrosis_2016"
+          ]
+        }
+      ],
+      "trial": "NCT02432885"
+    },
+    {
+      "id": "resveratrol",
+      "name": "Resveratrol",
+      "alias": "SIRT1 activation / antioxidant",
+      "developer": "Academic investigators",
+      "developerUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7688653/",
+      "group": "direct",
+      "status": "completed",
+      "stage": "Historical Phase 2a (mixed MD)",
+      "tissue": "skeletal",
+      "date": "2020-11-25",
+      "refs": [
+        "resveratrol_2020"
+      ],
+      "claims": [
+        {
+          "text": "An uncontrolled Phase 2a trial included 11 patients with Duchenne, Becker or Fukuyama muscular dystrophy, including four with BMD. Pooled motor-function scores improved over 24 weeks; this small uncontrolled study does not establish BMD-specific efficacy.",
+          "refs": [
+            "resveratrol_2020"
+          ]
+        },
+        {
+          "text": "Diarrhea and abdominal pain were reported; the clinical investigation is not evidence of an approved BMD treatment.",
+          "refs": [
+            "resveratrol_2020"
+          ]
+        }
+      ]
     }
   ],
   "siteChanges": [
+    {
+      "date": "2026-12-25",
+      "title": "STM-01 dosing, financing, historical evidence and build validation",
+      "text": "Added first dosing, financing, the ACTION publication and historical prednisone, ACE inhibitor and resveratrol studies. Corrected TXA127 status, added study identifiers and clarified the DMD approval distinctions. Added GitHub-hosted build validation. Unchanged entries retain their previous evidence dates.",
+      "url": "https://github.com/jordanglassman/becker-therapeutics/tree/review/becker-update-2026-12-25-build",
+      "refs": [
+        "stm_dose_2026",
+        "stm_registry_2026",
+        "sat_finance_2026",
+        "sat_studies",
+        "sglt_action_2026",
+        "txa_status_2026",
+        "txa_reporting_2026",
+        "ker_study_id",
+        "seva_canyon_site",
+        "seva_mesa_site",
+        "pred_weekly_trial",
+        "pred_weekly_paper",
+        "pred_1995",
+        "ace_bmd_2021",
+        "ace_fibrosis_2016",
+        "resveratrol_2020",
+        "vamo_approval",
+        "givinostat_approval",
+        "givinostat_label_2026"
+      ],
+      "therapyIds": [
+        "stm",
+        "forazapadin",
+        "sglt2",
+        "txa127",
+        "ker065",
+        "sevasemten",
+        "vamorolone",
+        "givinostat",
+        "prednisone",
+        "ace-inhibitors",
+        "resveratrol"
+      ]
+    },
     {
       "date": "2026-12-18",
       "title": "Deramiocel sponsor and regulatory-path update",
