@@ -14,10 +14,25 @@ assert catalog["drugs"] and catalog["sources"]
 ids = [x["id"] for x in catalog["drugs"]]
 assert len(ids) == len(set(ids)), "Duplicate program id"
 drugs_by_id = {d["id"]: d for d in catalog["drugs"]}
+evidence_types = {"function", "clinical", "biomarker", "safety", "preclinical", "unreported"}
+outcome_statuses = {"signal", "negative", "mixed", "uncertain", "no-result", "safety-only", "preclinical"}
+news_types = {"trial-progress", "trial-design", "corporate", "regulatory", "clinical-results", "development-plan", "research-publication", "safety-update"}
 for drug in catalog["drugs"]:
     assert drug["momentum"] in {"active", "awaiting", "prospective", "historical", "discontinued", "setback", "unconfirmed", "completed"}, f"Invalid momentum: {drug['name']}"
     assert drug["refs"], f"Missing source links for {drug['name']}"
     assert drug["claims"], f"Missing factual claims for {drug['name']}"
+    assessments = drug["evidenceAssessment"]
+    assert isinstance(assessments, list) and assessments, f"Missing evidence assessment: {drug['name']}"
+    for item in assessments:
+        assert item["types"] and set(item["types"]).issubset(evidence_types), "Invalid evidence type"
+        assert len(set(item["types"])) == len(item["types"]), "Duplicate evidence type"
+        assert item["status"] in outcome_statuses, "Invalid evidence outcome"
+        assert all(isinstance(item[k], str) and item[k].strip() for k in ("population", "design", "finding", "limits")), "Missing evidence assessment fields"
+        assert item["refs"] and set(item["refs"]).issubset(drug["refs"]), "Assessment refs must support the linked drug"
+        if "unreported" in item["types"]:
+            assert item["types"] == ["unreported"] and item["status"] == "no-result", "Unreported outcomes cannot be classified as measured results"
+        if "preclinical" in item["types"]:
+            assert item["types"] == ["preclinical"] and item["status"] == "preclinical", "Preclinical evidence is not a human result"
     for claim in drug["claims"]:
         assert claim["refs"], f"Unsourced claim for {drug['name']}"
         for key in claim["refs"]:
@@ -28,6 +43,8 @@ for source in catalog["sources"].values():
     assert source["url"].startswith("https://"), source
 for update in catalog["updates"]:
     assert update["refs"], "Unsourced news update"
+    assert update["newsType"] in news_types, "Invalid news type"
+    assert isinstance(update["interpretation"], str) and update["interpretation"].strip(), "Missing independent interpretation"
     assert update["whyBecker"].strip() and update["unknown"].strip(), "Missing Becker news context"
     therapy_id = update.get("therapyId")
     assert isinstance(therapy_id, str) and therapy_id in drugs_by_id, f"Invalid therapy link: {update['title']}"
