@@ -1,4 +1,4 @@
-# Becker Therapeutics Tracker
+# Becker Pipeline
 
 A static, public research site with clickable drug names, developer links, trial identifiers, and claim-level citations.
 
@@ -18,11 +18,11 @@ This package does not publish automatically or include a domain.
 
 1. Edit `catalog.json`. Each program has a source-linked developer, evidence category, status, phase, tissue focus, and an array of sourced claims.
 2. Add sources to the top-level `sources` object. Source identifiers are used by both program rows and news updates.
-3. Update the `updated` date and append new items to `updates`.
+3. Update the `updated` date and append new, nonduplicated clinical or regulatory events and substantive catalog additions/corrections to `updates`. This is the single public “What’s New” feed, sorted newest first. Use the event date for news and the edit date for catalog corrections. Do not repeat events in a weekly revision-summary card or publish technical website changes in this feed.
 4. Run `python3 build.py` to validate source coverage and rebuild `index.html`.
 5. Review the changes against original sources before publishing the updated HTML.
 
-The weekly research task uses the connected GitHub API to read and update a dedicated `review/` branch. No direct GitHub network access from the task’s Python sandbox is required. The connector may serialize the catalog into the existing template, after confirming byte-for-byte equivalence with the current generated file. The `Validate tracker` GitHub Actions workflow independently runs the original `python3 build.py` on the review branch and rejects any difference in committed `index.html`. Open a draft PR only after the build passes, report its validation status, and leave publication to human review. The workflow uses read-only permissions and does not publish or merge. Record each actual website revision in `siteChanges`, separate from the research-event feed.
+The weekly research task uses the connected GitHub API to read and update a dedicated `review/` branch. No direct GitHub network access from the task’s Python sandbox is required. The connector may serialize the catalog into the existing template, after confirming byte-for-byte equivalence with the current generated file. The `Validate tracker` GitHub Actions workflow independently runs the original `python3 build.py` on the review branch and rejects any difference in committed `index.html`. Open a draft PR only after the build passes, report its validation status, and leave publication to human review. The workflow uses read-only permissions and does not publish or merge. Record each actual substantive research-catalog revision in `siteChanges` as internal audit metadata; this array is not rendered on the homepage. Do not reintroduce a separate public revision feed or GitHub revision links.
 
 ## Definitions
 
