@@ -22,7 +22,7 @@ This package does not publish automatically or include a domain.
 4. Run `python3 build.py` to validate source coverage and rebuild `index.html`.
 5. Review the changes against original sources before publishing the updated HTML.
 
-The existing ChatGPT weekly research automation is **not connected** to this site. Publication requires a separate editorial/update process.
+The weekly research task uses the connected GitHub API to read and update a dedicated `review/` branch. No direct GitHub network access from the task’s Python sandbox is required. The connector may serialize the catalog into the existing template, after confirming byte-for-byte equivalence with the current generated file. The `Validate tracker` GitHub Actions workflow independently runs the original `python3 build.py` on the review branch and rejects any difference in committed `index.html`. Open a draft PR only after the build passes, report its validation status, and leave publication to human review. The workflow uses read-only permissions and does not publish or merge. Record each actual website revision in `siteChanges`, separate from the research-event feed.
 
 ## Definitions
 
