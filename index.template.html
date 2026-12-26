@@ -87,7 +87,7 @@
     ['Cataloged therapies',catalog.drugs.length],
     ['With Becker participants',catalog.drugs.filter(x=>x.group==='direct').length],
     ['Explicit Becker programs',catalog.drugs.filter(x=>x.group==='explicit').length],
-    ['DMD-only comparisons',catalog.drugs.filter(x=>x.group==='shared').length]
+    ['Duchenne research with potential Becker relevance',catalog.drugs.filter(x=>x.group==='shared').length]
   ];
   $('statrow').innerHTML = stats.map(([t,n])=>`<div class="stat"><strong>${n}</strong><small>${esc(t)}</small></div>`).join('');
   $('changes').innerHTML = [...catalog.updates].sort((a,b)=>b.date.localeCompare(a.date)).map(u=>`<article class="change"><time datetime="${attr(u.date)}">${dateHuman(u.date)}</time><h3>${esc(u.title)}</h3><p>${esc(u.text)}</p><div class="change-links">${cite(u.refs)}</div></article>`).join('');
