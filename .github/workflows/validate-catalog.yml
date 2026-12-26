@@ -1,0 +1,37 @@
+name: Validate tracker
+on:
+  push:
+    branches:
+      - 'review/**'
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and verify committed HTML
+        run: |
+          python3 build.py
+          git diff --exit-code -- index.html
+      - name: Validate catalog structure and references
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          c = json.loads(Path('catalog.json').read_text())
+          h = Path('index.html').read_text()
+          embedded = h.split('<script id="catalog-data" type="application/json">', 1)[1].split('</script>', 1)[0]
+          assert json.loads(embedded) == c
+          assert 'What’s New' in h
+          assert '__CATALOG_JSON__' not in h
+          for d in c['drugs']:
+              assert all(k in d['refs'] for claim in d['claims'] for k in claim['refs']), d['id']
+          for change in c.get('siteChanges', []):
+              assert change['url'].startswith('https://github.com/jordanglassman/becker-therapeutics/')
+          print('Catalog and generated HTML agree.')
+          PY
