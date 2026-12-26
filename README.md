@@ -26,9 +26,9 @@ The weekly research task uses the connected GitHub API to read and update a dedi
 
 ## Definitions
 
-- **Studied in Becker:** a Becker cohort or clinical investigation exists. Does not mean the treatment worked.
-- **Becker plan / designation:** FDA orphan designation, sponsor-explicit indication, or prospective development. Does not mean Becker enrollment has begun.
-- **DMD only / extrapolated:** research in Duchenne with possible shared pathological applicability. Becker efficacy is unproven.
+- **Clinical studies involving Becker:** at least one clinical study includes or has included participants with Becker. Does not establish efficacy.
+- **Becker development interest or designation:** FDA orphan designation for Becker, or sponsor identification of Becker as a potential indication or development target. Does not establish Becker enrollment.
+- **Duchenne research with potential Becker relevance:** research in Duchenne on a potentially shared disease mechanism, with no Becker clinical study or explicit Becker development interest or designation identified in the cited sources.
 
 The catalog includes completed and discontinued programs to preserve negative findings. It excludes DMD-specific microdystrophin replacement and most exon-skipping products.
 
