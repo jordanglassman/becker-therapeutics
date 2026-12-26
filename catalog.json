@@ -401,94 +401,6 @@
   },
   "updates": [
     {
-      "date": "2026-12-25",
-      "title": "Prednisone / prednisolone: historical studies added",
-      "text": "Added the completed weekly-prednisone trial, which included one Becker participant, and a 1995 controlled study in Duchenne and Becker. Neither establishes a separate Becker treatment effect.",
-      "refs": [
-        "pred_weekly_trial",
-        "pred_weekly_paper",
-        "pred_1995"
-      ],
-      "therapyId": "prednisone"
-    },
-    {
-      "date": "2026-12-25",
-      "title": "ACE inhibitors: historical cardiac studies added",
-      "text": "Added the retrospective Becker study associating earlier ACE inhibitor treatment with fewer heart failure hospitalizations and less progression to severe systolic dysfunction, plus a separate mixed-dystrophinopathy study. The retrospective comparison is subject to confounding.",
-      "refs": [
-        "ace_bmd_2021",
-        "ace_fibrosis_2016"
-      ],
-      "therapyId": "ace-inhibitors"
-    },
-    {
-      "date": "2026-12-25",
-      "title": "Resveratrol: historical Phase 2a study added",
-      "text": "Added the uncontrolled 11-participant study, which included four people with Becker. Pooled findings do not establish Becker-specific efficacy.",
-      "refs": [
-        "resveratrol_2020"
-      ],
-      "therapyId": "resveratrol"
-    },
-    {
-      "date": "2026-12-25",
-      "title": "TXA127: development status corrected",
-      "text": "Reclassified the DMD cardiomyopathy program as status unconfirmed. Registry-derived information is outdated and results are overdue; this does not establish discontinuation.",
-      "refs": [
-        "txa_status_2026",
-        "txa_reporting_2026"
-      ],
-      "therapyId": "txa127"
-    },
-    {
-      "date": "2026-12-25",
-      "title": "Forazapadin: trial records added",
-      "text": "Added BASECAMP (NCT07287189), listed as active but not recruiting, and TRAILHEAD (NCT06867107), listed as recruiting. Both are Duchenne trials.",
-      "refs": [
-        "sat_studies"
-      ],
-      "therapyId": "forazapadin"
-    },
-    {
-      "date": "2026-12-25",
-      "title": "Rinvatercept: Phase 2 trial identifier added",
-      "text": "Added NCT07704099, the sponsor-identified Phase 2 Duchenne study.",
-      "refs": [
-        "ker_study_id"
-      ],
-      "therapyId": "ker065"
-    },
-    {
-      "date": "2026-12-25",
-      "title": "Sevasemten: trial identifiers clarified",
-      "text": "Added CANYON and GRAND CANYON (NCT05291091) and the MESA extension (NCT06066580). The older MESA listing does not overturn the November discontinuation announcement.",
-      "refs": [
-        "seva_canyon_site",
-        "seva_mesa_site",
-        "servier"
-      ],
-      "therapyId": "sevasemten"
-    },
-    {
-      "date": "2026-12-25",
-      "title": "Vamorolone: FDA indication clarified",
-      "text": "Clarified that the cited FDA approval is for Duchenne, not Becker.",
-      "refs": [
-        "vamo_approval"
-      ],
-      "therapyId": "vamorolone"
-    },
-    {
-      "date": "2026-12-25",
-      "title": "Givinostat: FDA indication clarified",
-      "text": "Clarified that the cited FDA approval and prescribing information apply to Duchenne, not Becker.",
-      "refs": [
-        "givinostat_approval",
-        "givinostat_label_2026"
-      ],
-      "therapyId": "givinostat"
-    },
-    {
       "date": "2026-12-18",
       "title": "STM-01: first THRIVE-2 participant dosed",
       "text": "Secretome announced first dosing in its Phase 2 DMD study. No BMD enrollment or efficacy result was announced.",
@@ -517,15 +429,6 @@
         "cap_2026"
       ],
       "therapyId": "deramiocel"
-    },
-    {
-      "date": "2026-12-11",
-      "title": "Ifetroban trial status corrected",
-      "text": "Corrected the catalog’s ifetroban trial status to completed.",
-      "refs": [
-        "ife_trial"
-      ],
-      "therapyId": "ifetroban"
     },
     {
       "date": "2026-11-20",
@@ -574,15 +477,6 @@
         "ker_pres"
       ],
       "therapyId": "ker065"
-    },
-    {
-      "date": "2026-08-01",
-      "title": "Additional SGLT2 inhibitor registry study published",
-      "text": "A retrospective ACTION registry analysis described SGLT2 inhibitor use in 80 dystrophin-deficient cardiomyopathy patients. Pooled observations do not establish BMD-specific efficacy.",
-      "refs": [
-        "sglt_action_2026"
-      ],
-      "therapyId": "sglt2"
     }
   ],
   "drugs": [
