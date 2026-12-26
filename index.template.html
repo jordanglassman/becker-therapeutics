@@ -49,6 +49,10 @@
     .sorthead{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit}
     .sorthead:hover,.sorthead:focus-visible{color:var(--green)}.sort-indicator{font-size:12px;line-height:1;letter-spacing:0;color:#657a79}th[aria-sort] .sorthead{color:var(--green)}th[aria-sort] .sort-indicator{color:var(--green)}
     @media(max-width:700px){.resulttools{width:100%}.resulttools #sort-key{flex:1;min-width:130px}}
+    .contactrow{display:flex;justify-content:center;margin-top:26px}
+    .contact-link{display:inline-block;padding:14px 22px;border-radius:10px;background:var(--green);color:#fff;text-decoration:none;text-align:center;font-size:15px;font-weight:750;line-height:1.4}
+    .contact-link:hover{background:#0d5e54;color:#fff;text-decoration:underline}
+    @media(max-width:700px){.contactrow{margin-top:20px}.contact-link{width:100%;max-width:420px;padding:14px 16px}}
   </style>
 </head>
 <body>
@@ -78,6 +82,7 @@
     <div class="resultrow"><span id="resultcount" aria-live="polite"></span><div class="resulttools"><label for="sort-key">Sort by</label><select id="sort-key"><option value="evidence-date" selected>Evidence date</option><option value="name">Therapy name</option><option value="developer">Developer</option><option value="relevance">Becker relevance</option><option value="phase">Development phase</option><option value="status">Development status</option><option value="target">Target</option><option value="news">Latest update / news</option></select><select id="sort-direction" aria-label="Sort direction"><option value="asc">Ascending</option><option value="desc" selected>Descending</option></select><button id="reset" class="reset" type="button">Clear filters</button></div></div>
     <div class="tablewrap"><table><thead><tr><th scope="col" data-sort-key="name" style="width:18%"><button type="button" class="sorthead" data-sort="name">Therapy / developer<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" data-sort-key="relevance" style="width:19%"><button type="button" class="sorthead" data-sort="relevance">Becker relevance<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" data-sort-key="phase" style="width:18%"><button type="button" class="sorthead" data-sort="phase">Phase / status<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" data-sort-key="target" style="width:9%"><button type="button" class="sorthead" data-sort="target">Target<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" data-sort-key="news" style="width:23%"><button type="button" class="sorthead" data-sort="news">Latest update / news<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" style="width:13%">Research</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>No entries match the selected filters.</div></div>
     <div class="mobilecards" id="cards"></div>
+    <div class="contactrow"><a class="contact-link" href="mailto:jordanglassman@gmail.com?subject=Becker%20Pipeline%20feedback">Report a problem or ask a question</a></div>
   </section>
   <section class="method" id="methodology" aria-labelledby="method-heading">
     <div><div class="kicker">Interpretation</div><h2 id="method-heading">What the labels mean</h2>
