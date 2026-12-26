@@ -401,6 +401,28 @@
   },
   "updates": [
     {
+      "date": "2026-12-25",
+      "title": "Historical studies added and catalog details corrected",
+      "text": "Added historical prednisone, ACE inhibitor and resveratrol studies. Corrected TXA127’s status, added trial identifiers, and clarified that the cited vamorolone and givinostat approvals apply to DMD.",
+      "refs": [
+        "sat_studies",
+        "txa_status_2026",
+        "txa_reporting_2026",
+        "ker_study_id",
+        "seva_canyon_site",
+        "seva_mesa_site",
+        "pred_weekly_trial",
+        "pred_weekly_paper",
+        "pred_1995",
+        "ace_bmd_2021",
+        "ace_fibrosis_2016",
+        "resveratrol_2020",
+        "vamo_approval",
+        "givinostat_approval",
+        "givinostat_label_2026"
+      ]
+    },
+    {
       "date": "2026-12-18",
       "title": "STM-01: first THRIVE-2 participant dosed",
       "text": "Secretome announced first dosing in its Phase 2 DMD study. No BMD enrollment or efficacy result was announced.",
@@ -425,6 +447,14 @@
         "cap_leadership_2026",
         "cap_restructuring_2026",
         "cap_2026"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Ifetroban trial status corrected",
+      "text": "Corrected the catalog’s ifetroban trial status to completed.",
+      "refs": [
+        "ife_trial"
       ]
     },
     {
