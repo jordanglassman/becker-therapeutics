@@ -18,7 +18,7 @@ This package does not publish automatically or include a domain.
 
 1. Edit `catalog.json`. Each program has a source-linked developer, evidence category, status, phase, tissue focus, and an array of sourced claims.
 2. Add sources to the top-level `sources` object. Source identifiers are used by both program rows and news updates.
-3. Update the `updated` date and append new, nonduplicated clinical or regulatory events and substantive catalog additions/corrections to `updates`. This is the single public “What’s New” feed, sorted newest first. Use the event date for news and the edit date for catalog corrections. Do not repeat events in a weekly revision-summary card or publish technical website changes in this feed.
+3. Update the `updated` date and append new, nonduplicated clinical or regulatory events and substantive catalog additions/corrections to `updates`. This is the single public “What’s New” feed, sorted newest first. Use the event date for news and the edit date for catalog corrections. Each card must cover a single therapy (one change or multiple changes to that same therapy). Set its `therapyId` to the corresponding `drugs[].id` and use only source keys present in that therapy’s `refs`. The builder validates these relationships; the card links to the matching pipeline row or mobile card. Do not repeat events in a weekly revision-summary card or publish technical website changes in this feed.
 4. Run `python3 build.py` to validate source coverage and rebuild `index.html`.
 5. Review the changes against original sources before publishing the updated HTML.
 
