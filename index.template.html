@@ -44,6 +44,15 @@
     .latest-none{color:var(--muted);font-size:11.5px}
     .mobile-update{border-top:1px solid var(--line);padding:12px 0;margin:0 0 8px}
     .mobile-update-label{font-size:10px;color:var(--muted);font-weight:750;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
+    .resultrow{flex-wrap:wrap}.resulttools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+    .resulttools label{font-size:12px;font-weight:700;color:var(--muted)}.resulttools select{height:34px;max-width:100%;border:1px solid #cfdbd8;background:#fff;border-radius:7px;padding:0 7px;color:var(--ink);font-size:12px}
+    .sorthead{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit}
+    .sorthead:hover,.sorthead:focus-visible{color:var(--green)}.sort-indicator{font-size:12px;line-height:1;letter-spacing:0;color:#657a79}th[aria-sort] .sorthead{color:var(--green)}th[aria-sort] .sort-indicator{color:var(--green)}
+    @media(max-width:700px){.resulttools{width:100%}.resulttools #sort-key{flex:1;min-width:130px}}
+    .contactrow{display:flex;justify-content:center;margin-top:26px}
+    .contact-link{display:inline-block;padding:14px 22px;border-radius:10px;background:var(--green);color:#fff;text-decoration:none;text-align:center;font-size:15px;font-weight:750;line-height:1.4}
+    .contact-link:hover{background:#0d5e54;color:#fff;text-decoration:underline}
+    @media(max-width:700px){.contactrow{margin-top:20px}.contact-link{width:100%;max-width:420px;padding:14px 16px}}
   </style>
 </head>
 <body>
@@ -70,9 +79,10 @@
       <div class="field"><label for="activity">Development status</label><select id="activity"><option value="all">All statuses</option><option value="active">Active DMD research</option><option value="planned">Becker expansion planned</option><option value="preclinical">Preclinical</option><option value="completed">Completed</option><option value="discontinued">Discontinued</option><option value="observational">Observational</option><option value="setback">Regulatory setback</option><option value="stale">Status unconfirmed</option></select></div>
       <div class="field"><label for="target">Therapeutic focus</label><select id="target"><option value="all">All tissues</option><option value="skeletal">Skeletal muscle</option><option value="cardiac">Cardiac muscle</option><option value="both">Skeletal + cardiac</option></select></div>
     </div></div>
-    <div class="resultrow"><span id="resultcount" aria-live="polite"></span><button id="reset" class="reset" type="button">Clear filters</button></div>
-    <div class="tablewrap"><table><thead><tr><th style="width:18%">Therapy / developer</th><th style="width:19%">Becker relevance</th><th style="width:18%">Phase / status</th><th style="width:9%">Target</th><th style="width:23%">Latest update / news</th><th style="width:13%">Research</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>No entries match the selected filters.</div></div>
+    <div class="resultrow"><span id="resultcount" aria-live="polite"></span><div class="resulttools"><label for="sort-key">Sort by</label><select id="sort-key"><option value="evidence-date" selected>Evidence date</option><option value="name">Therapy name</option><option value="developer">Developer</option><option value="relevance">Becker relevance</option><option value="phase">Development phase</option><option value="status">Development status</option><option value="target">Target</option><option value="news">Latest update / news</option></select><select id="sort-direction" aria-label="Sort direction"><option value="asc">Ascending</option><option value="desc" selected>Descending</option></select><button id="reset" class="reset" type="button">Clear filters</button></div></div>
+    <div class="tablewrap"><table><thead><tr><th scope="col" data-sort-key="name" style="width:18%"><button type="button" class="sorthead" data-sort="name">Therapy / developer<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" data-sort-key="relevance" style="width:19%"><button type="button" class="sorthead" data-sort="relevance">Becker relevance<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" data-sort-key="phase" style="width:18%"><button type="button" class="sorthead" data-sort="phase">Phase / status<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" data-sort-key="target" style="width:9%"><button type="button" class="sorthead" data-sort="target">Target<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" data-sort-key="news" style="width:23%"><button type="button" class="sorthead" data-sort="news">Latest update / news<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" style="width:13%">Research</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>No entries match the selected filters.</div></div>
     <div class="mobilecards" id="cards"></div>
+    <div class="contactrow"><a class="contact-link" href="mailto:jordanglassman@gmail.com?subject=Becker%20Pipeline%20feedback">Report a problem or ask a question</a></div>
   </section>
   <section class="method" id="methodology" aria-labelledby="method-heading">
     <div><div class="kicker">Interpretation</div><h2 id="method-heading">What the labels mean</h2>
@@ -155,7 +165,55 @@
   }
   $('close').addEventListener('click',()=>$('details').close());
   $('details').addEventListener('click',e=>{if(e.target===$('details'))$('details').close();});
-  const all = [...catalog.drugs].sort((a,b)=>b.date.localeCompare(a.date)||a.name.localeCompare(b.name));
+  const all = [...catalog.drugs];
+  let sortKey = 'evidence-date', sortDirection = 'desc';
+  const relevanceOrder = {direct:0,explicit:1,shared:2};
+  function phaseRank(drug){
+    if(/\bpreclinical\b/i.test(drug.stage)) return 0;
+    const phase = drug.stage.match(/\bphase\s+(\d+)([ab])?(?:\s*\/\s*(\d+)([ab])?)?/i);
+    if(!phase) return null;
+    const suffixRank = suffix => suffix?.toLowerCase()==='b' ? 0.2 : suffix?.toLowerCase()==='a' ? 0.1 : 0;
+    const first = Number(phase[1])+suffixRank(phase[2]);
+    const second = phase[3] ? Number(phase[3])+suffixRank(phase[4]) : first;
+    return (first+second)/2;
+  }
+  function sortValue(drug,key){
+    switch(key){
+      case 'name': return drug.name;
+      case 'developer': return drug.developer;
+      case 'relevance': return relevanceOrder[drug.group];
+      case 'phase': return phaseRank(drug);
+      case 'status': return statusNames[drug.status] || drug.status;
+      case 'target': return targetNames[drug.tissue];
+      case 'news': return latestByTherapy.get(drug.id)?.[0]?.date ?? null;
+      default: return drug.date || null;
+    }
+  }
+  const collator = new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+  function compareDrugs(a,b){
+    const av=sortValue(a,sortKey), bv=sortValue(b,sortKey);
+    const absentA=av==null||av==='', absentB=bv==null||bv==='';
+    if(absentA!==absentB) return absentA?1:-1;
+    if(!absentA){
+      const order=typeof av==='number'&&typeof bv==='number' ? av-bv : collator.compare(String(av),String(bv));
+      if(order) return sortDirection==='asc'?order:-order;
+    }
+    return a.name.localeCompare(b.name);
+  }
+  function defaultSortDirection(key){return key==='news'||key==='evidence-date'?'desc':'asc';}
+  function setSort(key,direction){
+    sortKey=key;sortDirection=direction;
+    $('sort-key').value=key;$('sort-direction').value=direction;
+    render();
+  }
+  function syncSortHeaders(){
+    document.querySelectorAll('th[data-sort-key]').forEach(th=>{
+      const active=th.dataset.sortKey===sortKey;
+      if(active) th.setAttribute('aria-sort',sortDirection==='asc'?'ascending':'descending');
+      else th.removeAttribute('aria-sort');
+      th.querySelector('.sort-indicator').textContent=active?(sortDirection==='asc'?'↑':'↓'):'↕';
+    });
+  }
   function filtered(){
     const q = $('query').value.trim().toLocaleLowerCase();
     return all.filter(d => ($('evidence').value==='all'||d.group===$('evidence').value)
@@ -165,7 +223,8 @@
   }
   function render(){
     $('evidence').dataset.evidence = $('evidence').value;
-    const list = filtered();
+    const list = filtered().sort(compareDrugs);
+    syncSortHeaders();
     $('resultcount').innerHTML=`<strong>${list.length}</strong> of ${catalog.drugs.length} therapies`;
     $('rows').innerHTML = list.map(d=>`<tr id="therapy-${attr(d.id)}" data-evidence="${attr(d.group)}" tabindex="-1"><td><div class="itemname">${href(source(d.refs[0]).url,d.name)}</div><div class="sub">${esc(d.alias)}</div><div class="sub">${href(d.developerUrl,d.developer)}</div></td><td><span class="evidence-badge ${d.group}">${esc(evidenceNames[d.group])}</span> ${cite(d.refs.slice(0,2))}</td><td><div class="stage">${esc(d.stage)} ${cite(d.refs.slice(0,2))}</div><div style="margin-top:7px"><span class="status-badge ${d.status}">${esc(statusNames[d.status])}</span></div></td><td class="target">${esc(targetNames[d.tissue])} ${cite(d.refs.slice(0,1))}</td><td class="latest-update">${latestUpdate(d)}</td><td><button class="details-btn" data-drug="${attr(d.id)}" type="button">Evidence & sources ↗</button>${d.trial?`<div class="sub">${href(`https://clinicaltrials.gov/study/${d.trial}`,d.trial)}</div>`:''}</td></tr>`).join('');
     $('cards').innerHTML = list.map(d=>`<article class="mobilecard" id="therapy-mobile-${attr(d.id)}" data-evidence="${attr(d.group)}" tabindex="-1"><div class="top"><div><div class="itemname">${href(source(d.refs[0]).url,d.name)}</div><div class="sub">${esc(d.alias)}</div><div class="sub">${href(d.developerUrl,d.developer)}</div></div><span class="status-badge ${d.status}">${esc(statusNames[d.status])}</span></div><div class="meta"><span class="evidence-badge ${d.group}">${esc(evidenceNames[d.group])}</span></div><p class="statement">${esc(d.stage)} ${cite(d.refs.slice(0,2))} · ${esc(targetNames[d.tissue])}</p><div class="mobile-update"><div class="mobile-update-label">Latest update / news</div>${latestUpdate(d)}</div><div class="foot"><span class="sub">${d.trial?href(`https://clinicaltrials.gov/study/${d.trial}`,d.trial):'Primary sources linked'}</span><button class="details-btn" data-drug="${attr(d.id)}" type="button">Evidence & sources ↗</button></div></article>`).join('');
@@ -174,6 +233,12 @@
   }
   document.addEventListener('click',e=>{const btn=e.target.closest('button[data-drug]');if(btn){const d=catalog.drugs.find(x=>x.id===btn.dataset.drug);if(d)details(d);}});
   for(const id of ['query','evidence','activity','target'])$(id).addEventListener(id==='query'?'input':'change',render);
+  $('sort-key').addEventListener('change',()=>setSort($('sort-key').value,defaultSortDirection($('sort-key').value)));
+  $('sort-direction').addEventListener('change',()=>setSort(sortKey,$('sort-direction').value));
+  document.querySelectorAll('button[data-sort]').forEach(button=>button.addEventListener('click',()=>{
+    const key=button.dataset.sort;
+    setSort(key,key===sortKey?(sortDirection==='asc'?'desc':'asc'):defaultSortDirection(key));
+  }));
   function syncEvidenceQuery(){
     const url = new URL(window.location.href);
     const evidence = $('evidence').value;
