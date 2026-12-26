@@ -53,6 +53,13 @@
     .contact-link{display:inline-block;padding:14px 22px;border-radius:10px;background:var(--green);color:#fff;text-decoration:none;text-align:center;font-size:15px;font-weight:750;line-height:1.4}
     .contact-link:hover{background:#0d5e54;color:#fff;text-decoration:underline}
     @media(max-width:700px){.contactrow{margin-top:20px}.contact-link{width:100%;max-width:420px;padding:14px 16px}}
+    .patient-section{margin-bottom:58px}.focus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .watch-card{min-height:0;padding:20px}.watch-card h3{font-size:19px;margin:8px 0}.watch-card .focus-next,.change .focus-next{margin-top:10px}.focus-next strong,.news-context strong{color:var(--ink)}
+    .momentum-badge{display:inline-block;border:1px solid #aab9b8;border-radius:7px;background:#fff;color:#435b60;padding:3px 7px;font-size:11px;font-weight:700;line-height:1.4}.momentum-line{margin-top:7px}.news-context{margin-top:10px!important}
+    .milestones{display:grid;gap:10px}.milestone{display:grid;grid-template-columns:minmax(145px,22%) 1fr;gap:18px;border:1px solid var(--line);border-radius:var(--r);background:white;padding:18px}.milestone-date{font-weight:750;color:var(--ink);font-size:14px}.milestone-date small{display:block;color:var(--muted);font-weight:500;margin-top:5px}.milestone h3{font-size:15px;margin:6px 0}.milestone p{font-size:13px;color:var(--muted);margin:0}.milestone .change-links{padding-top:9px}
+    .trial-group{margin:0 0 20px}.trial-group h3{font-size:17px;margin:0 0 10px}.trial-empty{color:var(--muted);background:white;border:1px solid var(--line);border-radius:var(--r);padding:15px;margin:0;font-size:13px}.trial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.trial-card{min-height:0}.trial-card p+p{margin-top:8px}.trial-card .change-links a{font-size:11px;font-weight:750}
+    @media(max-width:950px){.focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:700px){.focus-grid,.trial-grid{grid-template-columns:1fr}.milestone{grid-template-columns:1fr;gap:8px}.patient-section{margin-bottom:36px}#trials .section-head{align-items:flex-start;flex-wrap:wrap;gap:8px}}
   </style>
 </head>
 <body>
@@ -65,13 +72,25 @@
   </div>
 </header>
 <main class="shell">
-  <section class="statrow" id="statrow" aria-label="Catalog counts"></section>
+  <section class="patient-section" id="watch" aria-labelledby="watch-heading">
+    <div class="section-head"><div><h2 id="watch-heading">Therapies to Watch</h2><p>Selected programs with direct Becker evidence, relevant research milestones or important changes in development. Not a ranking of expected benefit.</p></div></div>
+    <div class="focus-grid" id="watch-cards"></div>
+  </section>
+  <section class="patient-section" id="milestones" aria-labelledby="milestones-heading">
+    <div class="section-head"><div><h2 id="milestones-heading">Upcoming Milestones</h2><p>Sponsor-reported estimates and plans, not confirmed dates.</p></div></div>
+    <div class="milestones" id="milestone-list"></div>
+  </section>
   <section id="updates" aria-labelledby="updates-heading">
     <div class="section-head"><h2 id="updates-heading">What’s New</h2></div>
     <div class="changes" id="changes"></div>
     <button class="news-more" id="news-more" type="button" aria-controls="changes" aria-expanded="false" hidden>Show more</button>
   </section>
+  <section class="patient-section" id="trials" aria-labelledby="trials-heading">
+    <div class="section-head"><div><h2 id="trials-heading">Clinical Trial Opportunities</h2><p>Check eligibility and recruiting status with the study team. Last reviewed <span id="focus-reviewed"></span>.</p></div><a href="https://clinicaltrials.gov/search?cond=Becker%20Muscular%20Dystrophy" target="_blank" rel="noopener noreferrer">Search Becker trials ↗</a></div>
+    <div id="trial-groups"></div>
+  </section>
   <section id="pipeline" aria-labelledby="pipeline-heading">
+    <section class="statrow" id="statrow" aria-label="Catalog counts"></section>
     <div class="section-head"><div><h2 id="pipeline-heading">Therapeutic pipeline</h2></div><a href="#methodology">Evidence key ↗</a></div>
     <div class="filterpanel"><div class="filters">
       <div class="field search"><label for="query">Search therapies, developers, mechanisms</label><input id="query" type="search" placeholder="Search the catalog…" autocomplete="off"></div>
@@ -79,14 +98,15 @@
       <div class="field"><label for="activity">Development status</label><select id="activity"><option value="all">All statuses</option><option value="active">Active DMD research</option><option value="planned">Becker expansion planned</option><option value="preclinical">Preclinical</option><option value="completed">Completed</option><option value="discontinued">Discontinued</option><option value="observational">Observational</option><option value="setback">Regulatory setback</option><option value="stale">Status unconfirmed</option></select></div>
       <div class="field"><label for="target">Therapeutic focus</label><select id="target"><option value="all">All tissues</option><option value="skeletal">Skeletal muscle</option><option value="cardiac">Cardiac muscle</option><option value="both">Skeletal + cardiac</option></select></div>
     </div></div>
-    <div class="resultrow"><span id="resultcount" aria-live="polite"></span><div class="resulttools"><label for="sort-key">Sort by</label><select id="sort-key"><option value="evidence-date">Evidence date</option><option value="name">Therapy name</option><option value="developer">Developer</option><option value="relevance">Becker relevance</option><option value="phase">Development phase</option><option value="status">Development status</option><option value="target">Target</option><option value="news" selected>Latest update / news</option></select><select id="sort-direction" aria-label="Sort direction"><option value="asc">Ascending</option><option value="desc" selected>Descending</option></select><button id="reset" class="reset" type="button">Clear filters</button></div></div>
-    <div class="tablewrap"><table><thead><tr><th scope="col" data-sort-key="name" style="width:18%"><button type="button" class="sorthead" data-sort="name">Therapy / developer<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" data-sort-key="relevance" style="width:19%"><button type="button" class="sorthead" data-sort="relevance">Becker relevance<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" data-sort-key="phase" style="width:18%"><button type="button" class="sorthead" data-sort="phase">Phase / status<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" data-sort-key="target" style="width:9%"><button type="button" class="sorthead" data-sort="target">Target<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" data-sort-key="news" style="width:23%"><button type="button" class="sorthead" data-sort="news">Latest update / news<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" style="width:13%">Research</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>No entries match the selected filters.</div></div>
+    <div class="resultrow"><span id="resultcount" aria-live="polite"></span><div class="resulttools"><label for="sort-key">Sort by</label><select id="sort-key"><option value="evidence-date">Evidence date</option><option value="name">Therapy name</option><option value="developer">Developer</option><option value="relevance">Becker relevance</option><option value="phase">Development phase</option><option value="status">Development status</option><option value="momentum">Development momentum</option><option value="target">Target</option><option value="news" selected>Latest update / news</option></select><select id="sort-direction" aria-label="Sort direction"><option value="asc">Ascending</option><option value="desc" selected>Descending</option></select><button id="reset" class="reset" type="button">Clear filters</button></div></div>
+    <div class="tablewrap"><table><thead><tr><th scope="col" data-sort-key="name" style="width:18%"><button type="button" class="sorthead" data-sort="name">Therapy / developer<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" data-sort-key="relevance" style="width:19%"><button type="button" class="sorthead" data-sort="relevance">Becker relevance<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" data-sort-key="phase" style="width:18%"><button type="button" class="sorthead" data-sort="phase">Phase / status / momentum<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" data-sort-key="target" style="width:9%"><button type="button" class="sorthead" data-sort="target">Target<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" data-sort-key="news" style="width:23%"><button type="button" class="sorthead" data-sort="news">Latest update / news<span class="sort-indicator" aria-hidden="true">↕</span></button></th><th scope="col" style="width:13%">Research</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>No entries match the selected filters.</div></div>
     <div class="mobilecards" id="cards"></div>
     <div class="contactrow"><a class="contact-link" href="mailto:jordanglassman@gmail.com?subject=Becker%20Pipeline%20feedback">Report a problem or ask a question</a></div>
   </section>
   <section class="method" id="methodology" aria-labelledby="method-heading">
     <div><div class="kicker">Interpretation</div><h2 id="method-heading">What the labels mean</h2>
       <p><span class="highlight" data-evidence="direct">Clinical studies involving Becker</span> means at least one clinical study includes or has included participants with Becker. This does not establish efficacy. <span class="highlight" data-evidence="explicit">Becker development interest or designation</span> means an FDA orphan designation for Becker, or a sponsor explicitly identifies Becker as a potential indication or development target. Trials may still involve only Duchenne. <span class="highlight" data-evidence="shared">Duchenne research with potential Becker relevance</span> means research in Duchenne on a potentially shared disease mechanism, with no Becker clinical study or explicit Becker development interest or designation identified in the cited sources.</p>
+      <p><strong>Development momentum</strong> describes the state of research, independently of Becker relevance: active development, awaiting results, prospective, completed with next step unconfirmed, historical / observational, regulatory setback, discontinued, or status unconfirmed. It is not a measure of efficacy or likelihood of approval.</p>
       <p><a href="https://www.accessdata.fda.gov/scripts/opdlisting/oopd/index.cfm/" target="_blank" rel="noopener noreferrer">FDA orphan-drug designation</a> does not mean the treatment is approved or that a clinical trial has enrolled patients. Trial listings and sponsor statements can change; check the linked primary documents before relying on a status.</p>
     </div>
     <div><div class="kicker">Editorial process</div><h2>Inclusion and sourcing</h2>
@@ -116,6 +136,8 @@
   const cite = (refs, order=null) => `<span class="source-small">${refs.map((r,i)=>href(source(r).url, `[${order ? order.indexOf(r)+1 : i+1}]`)).join(' ')}</span>`;
   const evidenceNames = {direct:'Clinical studies involving Becker',explicit:'Becker development interest or designation',shared:'Duchenne research with potential Becker relevance'};
   const statusNames = {active:'Active DMD study',planned:'Expansion planned',preclinical:'Preclinical',completed:'Completed',discontinued:'Discontinued',observational:'Observational',setback:'Regulatory setback',stale:'Status unconfirmed'};
+  const momentumNames = {active:'Active development',awaiting:'Awaiting results',prospective:'Prospective',historical:'Historical / observational',discontinued:'Discontinued',setback:'Regulatory setback',unconfirmed:'Status unconfirmed',completed:'Completed; next step unconfirmed'};
+  const momentumBadge = d => `<span class="momentum-badge">${esc(momentumNames[d.momentum])}</span>`;
   const targetNames = {skeletal:'Skeletal',cardiac:'Cardiac',both:'Skeletal + cardiac'};
   const dateHuman = date => new Date(date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
   $('footerdate').textContent = dateHuman(catalog.updated);
@@ -145,7 +167,7 @@
   let showOlderUpdates = false;
   function renderUpdates(){
     const visibleUpdates = showOlderUpdates ? allUpdates : recentUpdates;
-    $('changes').innerHTML = visibleUpdates.map(u=>{const group=therapyById.get(u.therapyId).group;return `<article class="change" data-evidence="${attr(group)}"><div class="change-meta"><time datetime="${attr(u.date)}">${dateHuman(u.date)}</time><span class="news-evidence">${esc(evidenceNames[group])}</span></div><h3>${esc(u.title)}</h3><p>${esc(u.text)}</p><div class="change-links">${cite(u.refs)}<a class="change-therapy" href="#therapy-${attr(u.therapyId)}" data-therapy="${attr(u.therapyId)}">View in pipeline ↗</a></div></article>`}).join('') || '<p class="news-empty">No updates in the past 30 days.</p>';
+    $('changes').innerHTML = visibleUpdates.map(u=>{const group=therapyById.get(u.therapyId).group;return `<article class="change" data-evidence="${attr(group)}"><div class="change-meta"><time datetime="${attr(u.date)}">${dateHuman(u.date)}</time><span class="news-evidence">${esc(evidenceNames[group])}</span></div><h3>${esc(u.title)}</h3><p>${esc(u.text)}</p><p class="news-context"><strong>Why it matters for Becker:</strong> ${esc(u.whyBecker)}</p><p class="news-context"><strong>Still unknown:</strong> ${esc(u.unknown)}</p><div class="change-links">${cite(u.refs)}<a class="change-therapy" href="#therapy-${attr(u.therapyId)}" data-therapy="${attr(u.therapyId)}">View in pipeline ↗</a></div></article>`}).join('') || '<p class="news-empty">No updates in the past 30 days.</p>';
     const more = $('news-more');
     more.hidden = recentUpdates.length===allUpdates.length;
     more.textContent = showOlderUpdates ? 'Show less' : 'Show more';
@@ -156,11 +178,41 @@
     renderUpdates();
   });
   renderUpdates();
+  const focus = catalog.patientFocus;
+  const therapyLink = id => `<a class="change-therapy" href="#therapy-${attr(id)}" data-therapy="${attr(id)}">View in pipeline ↗</a>`;
+  const focusLinks = item => `<div class="change-links">${cite(item.refs)}${therapyLink(item.therapyId)}</div>`;
+  function renderPatientFocus(){
+    $('focus-reviewed').textContent=dateHuman(focus.reviewedOn);
+    $('watch-cards').innerHTML=focus.watch.map(item=>{
+      const d=therapyById.get(item.therapyId);
+      return `<article class="change watch-card" data-evidence="${attr(d.group)}"><span class="news-evidence">${esc(evidenceNames[d.group])}</span><h3>${esc(d.name)}</h3><div>${momentumBadge(d)}</div><p class="focus-next">${esc(item.why)}</p><p class="focus-next"><strong>What to watch:</strong> ${esc(item.next)}</p>${focusLinks(item)}</article>`;
+    }).join('') || '<p class="news-empty">No selected programs at this time.</p>';
+    const now=new Date();
+    const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+    $('milestone-list').innerHTML=[...focus.milestones].sort((a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999')).map(item=>{
+      const d=therapyById.get(item.therapyId);
+      const timing=item.deadline&&item.deadline<today?'Timing passed; outcome unconfirmed':item.kind==='estimate'?'Sponsor estimate':'Sponsor plan';
+      return `<article class="milestone"><div class="milestone-date">${esc(item.windowLabel)}<small>${esc(timing)}</small></div><div><span class="evidence-badge ${attr(d.group)}">${esc(evidenceNames[d.group])}</span><h3>${esc(d.name)}: ${esc(item.title)}</h3><p>${esc(item.text)}</p>${focusLinks(item)}</div></article>`;
+    }).join('') || '<p class="trial-empty">No sourced upcoming milestones identified.</p>';
+    const groups=[
+      ['becker-recruiting','Recruiting Becker trials','No recruiting interventional Becker trial identified among the tracked therapies. This is not an exhaustive trial search.'],
+      ['becker-planned','Planned Becker trials','No confirmed upcoming Becker trial identified among the tracked therapies. Conditional sponsor interest is not a confirmed trial.'],
+      ['related-dmd','Related Duchenne trials (not Becker enrollment)','No verified related recruiting Duchenne trials identified.']
+    ];
+    $('trial-groups').innerHTML=groups.map(([key,label,empty])=>{
+      const items=focus.trials.filter(item=>item.category===key);
+      return `<div class="trial-group"><h3>${esc(label)}</h3>${items.length?`<div class="trial-grid">${items.map(item=>{
+        const d=therapyById.get(item.therapyId);
+        return `<article class="change trial-card" data-evidence="${attr(d.group)}"><span class="news-evidence">${esc(evidenceNames[d.group])}</span><h3>${esc(d.name)}: ${esc(item.name)}</h3><p><strong>${esc(item.status)}</strong> · Checked ${dateHuman(item.checkedOn)}</p><p>${esc(item.eligibility)}</p><p><strong>Locations:</strong> ${esc(item.locations)}</p><div class="change-links">${item.trialId?href('https://clinicaltrials.gov/study/'+item.trialId,item.trialId):''}${cite(item.refs)}${therapyLink(item.therapyId)}</div></article>`;
+      }).join('')}</div>`:`<p class="trial-empty">${esc(empty)}</p>`}</div>`;
+    }).join('');
+  }
+  renderPatientFocus();
   function details(drug){
     $('dialog-title').innerHTML = `${href(source(drug.refs[0]).url,drug.name)}${drug.alias ? `<span class="sub"> · ${esc(drug.alias)}</span>` : ''}`;
     $('dialog-sub').innerHTML = `${href(drug.developerUrl,drug.developer)} · ${esc(statusNames[drug.status])}`;
     const trial = drug.trial ? `<div class="d"><label>Trial ID</label><strong>${href(`https://clinicaltrials.gov/study/${drug.trial}`,drug.trial)}</strong></div>` : `<div class="d"><label>Linked studies</label><strong>See sources</strong></div>`;
-    $('dialog-body').innerHTML = `<div class="detailgrid"><div class="d" data-evidence="${attr(drug.group)}"><label>Becker relevance</label><strong>${esc(evidenceNames[drug.group])}</strong></div><div class="d"><label>Development phase</label><strong>${esc(drug.stage)}</strong></div>${trial}</div><h3>Verified findings</h3><ul class="claims">${drug.claims.map(c=>`<li>${esc(c.text)} ${cite(c.refs,drug.refs)}</li>`).join('')}</ul><h3>Source documents</h3><div class="refs">${drug.refs.map((k,i)=>{const s=source(k);return `<div class="reference">${href(s.url,`[${i+1}] ${s.title}`)}<small>${esc(s.publisher)} · ${esc(s.date)}</small></div>`}).join('')}</div>`;
+    $('dialog-body').innerHTML = `<div class="detailgrid"><div class="d" data-evidence="${attr(drug.group)}"><label>Becker relevance</label><strong>${esc(evidenceNames[drug.group])}</strong></div><div class="d"><label>Development phase</label><strong>${esc(drug.stage)}</strong></div>${trial}</div><p><strong>Development momentum:</strong> ${momentumBadge(drug)}</p><h3>Verified findings</h3><ul class="claims">${drug.claims.map(c=>`<li>${esc(c.text)} ${cite(c.refs,drug.refs)}</li>`).join('')}</ul><h3>Source documents</h3><div class="refs">${drug.refs.map((k,i)=>{const s=source(k);return `<div class="reference">${href(s.url,`[${i+1}] ${s.title}`)}<small>${esc(s.publisher)} · ${esc(s.date)}</small></div>`}).join('')}</div>`;
     $('details').showModal();
   }
   $('close').addEventListener('click',()=>$('details').close());
@@ -184,6 +236,7 @@
       case 'relevance': return relevanceOrder[drug.group];
       case 'phase': return phaseRank(drug);
       case 'status': return statusNames[drug.status] || drug.status;
+      case 'momentum': return momentumNames[drug.momentum];
       case 'target': return targetNames[drug.tissue];
       case 'news': return latestByTherapy.get(drug.id)?.[0]?.date ?? null;
       default: return drug.date || null;
@@ -226,8 +279,8 @@
     const list = filtered().sort(compareDrugs);
     syncSortHeaders();
     $('resultcount').innerHTML=`<strong>${list.length}</strong> of ${catalog.drugs.length} therapies`;
-    $('rows').innerHTML = list.map(d=>`<tr id="therapy-${attr(d.id)}" data-evidence="${attr(d.group)}" tabindex="-1"><td><div class="itemname">${href(source(d.refs[0]).url,d.name)}</div><div class="sub">${esc(d.alias)}</div><div class="sub">${href(d.developerUrl,d.developer)}</div></td><td><span class="evidence-badge ${d.group}">${esc(evidenceNames[d.group])}</span> ${cite(d.refs.slice(0,2))}</td><td><div class="stage">${esc(d.stage)} ${cite(d.refs.slice(0,2))}</div><div style="margin-top:7px"><span class="status-badge ${d.status}">${esc(statusNames[d.status])}</span></div></td><td class="target">${esc(targetNames[d.tissue])} ${cite(d.refs.slice(0,1))}</td><td class="latest-update">${latestUpdate(d)}</td><td><button class="details-btn" data-drug="${attr(d.id)}" type="button">Evidence & sources ↗</button>${d.trial?`<div class="sub">${href(`https://clinicaltrials.gov/study/${d.trial}`,d.trial)}</div>`:''}</td></tr>`).join('');
-    $('cards').innerHTML = list.map(d=>`<article class="mobilecard" id="therapy-mobile-${attr(d.id)}" data-evidence="${attr(d.group)}" tabindex="-1"><div class="top"><div><div class="itemname">${href(source(d.refs[0]).url,d.name)}</div><div class="sub">${esc(d.alias)}</div><div class="sub">${href(d.developerUrl,d.developer)}</div></div><span class="status-badge ${d.status}">${esc(statusNames[d.status])}</span></div><div class="meta"><span class="evidence-badge ${d.group}">${esc(evidenceNames[d.group])}</span></div><p class="statement">${esc(d.stage)} ${cite(d.refs.slice(0,2))} · ${esc(targetNames[d.tissue])}</p><div class="mobile-update"><div class="mobile-update-label">Latest update / news</div>${latestUpdate(d)}</div><div class="foot"><span class="sub">${d.trial?href(`https://clinicaltrials.gov/study/${d.trial}`,d.trial):'Primary sources linked'}</span><button class="details-btn" data-drug="${attr(d.id)}" type="button">Evidence & sources ↗</button></div></article>`).join('');
+    $('rows').innerHTML = list.map(d=>`<tr id="therapy-${attr(d.id)}" data-evidence="${attr(d.group)}" tabindex="-1"><td><div class="itemname">${href(source(d.refs[0]).url,d.name)}</div><div class="sub">${esc(d.alias)}</div><div class="sub">${href(d.developerUrl,d.developer)}</div></td><td><span class="evidence-badge ${d.group}">${esc(evidenceNames[d.group])}</span> ${cite(d.refs.slice(0,2))}</td><td><div class="stage">${esc(d.stage)} ${cite(d.refs.slice(0,2))}</div><div style="margin-top:7px"><span class="status-badge ${d.status}">${esc(statusNames[d.status])}</span></div><div class="momentum-line">${momentumBadge(d)}</div></td><td class="target">${esc(targetNames[d.tissue])} ${cite(d.refs.slice(0,1))}</td><td class="latest-update">${latestUpdate(d)}</td><td><button class="details-btn" data-drug="${attr(d.id)}" type="button">Evidence & sources ↗</button>${d.trial?`<div class="sub">${href(`https://clinicaltrials.gov/study/${d.trial}`,d.trial)}</div>`:''}</td></tr>`).join('');
+    $('cards').innerHTML = list.map(d=>`<article class="mobilecard" id="therapy-mobile-${attr(d.id)}" data-evidence="${attr(d.group)}" tabindex="-1"><div class="top"><div><div class="itemname">${href(source(d.refs[0]).url,d.name)}</div><div class="sub">${esc(d.alias)}</div><div class="sub">${href(d.developerUrl,d.developer)}</div></div><span class="status-badge ${d.status}">${esc(statusNames[d.status])}</span></div><div class="meta"><span class="evidence-badge ${d.group}">${esc(evidenceNames[d.group])}</span></div><p class="statement">${esc(d.stage)} ${cite(d.refs.slice(0,2))} · ${esc(targetNames[d.tissue])}</p><div class="momentum-line">${momentumBadge(d)}</div><div class="mobile-update"><div class="mobile-update-label">Latest update / news</div>${latestUpdate(d)}</div><div class="foot"><span class="sub">${d.trial?href(`https://clinicaltrials.gov/study/${d.trial}`,d.trial):'Primary sources linked'}</span><button class="details-btn" data-drug="${attr(d.id)}" type="button">Evidence & sources ↗</button></div></article>`).join('');
     $('empty').hidden=list.length>0;
     if(!list.length) $('cards').innerHTML='<div class="empty">No entries match the selected filters.</div>';
   }
@@ -269,7 +322,7 @@
       window.requestAnimationFrame(()=>jumpToTherapy(id));
     }
   }
-  $('changes').addEventListener('click',e=>{
+  document.addEventListener('click',e=>{
     const link=e.target.closest('a[data-therapy]');
     if(!link || e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();

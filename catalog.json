@@ -397,6 +397,12 @@
       "publisher": "DailyMed / Italfarmaco",
       "date": "2026-12-17",
       "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a28a3db-7880-4ac2-a2f2-2b4e362aafb6"
+    },
+    "sat_trail_registry": {
+      "title": "TRAILHEAD sponsor-submitted registry record (registry-derived listing)",
+      "publisher": "ClinicalTrials.gov / ClinicalTrials.gg",
+      "date": "2026-12-21",
+      "url": "https://clinicaltrials.gg/study/NCT06867107"
     }
   },
   "updates": [
@@ -408,7 +414,9 @@
         "stm_dose_2026",
         "stm_registry_2026"
       ],
-      "therapyId": "stm"
+      "therapyId": "stm",
+      "whyBecker": "Cardiomyopathy is also relevant to Becker; the study tests a regenerative approach in Duchenne.",
+      "unknown": "No Becker enrollment, clinical benefit or Becker development plan has been established."
     },
     {
       "date": "2026-12-15",
@@ -417,7 +425,9 @@
       "refs": [
         "sat_finance_2026"
       ],
-      "therapyId": "forazapadin"
+      "therapyId": "forazapadin",
+      "whyBecker": "Funding may help advance a muscle-regeneration approach with a potentially shared disease mechanism.",
+      "unknown": "Financing is conditional, not evidence of efficacy; no Becker trial is confirmed."
     },
     {
       "date": "2026-12-14",
@@ -428,7 +438,9 @@
         "cap_restructuring_2026",
         "cap_2026"
       ],
-      "therapyId": "deramiocel"
+      "therapyId": "deramiocel",
+      "whyBecker": "The previously described Becker expansion depends on progress in Duchenne.",
+      "unknown": "No FDA meeting date, resolution of the regulatory issues or Becker trial is confirmed."
     },
     {
       "date": "2026-11-20",
@@ -439,7 +451,9 @@
         "cap_8k",
         "cap_2026"
       ],
-      "therapyId": "deramiocel"
+      "therapyId": "deramiocel",
+      "whyBecker": "The regulatory setback affects the proposed route to Becker development.",
+      "unknown": "No approval or confirmed Becker launch timeline."
     },
     {
       "date": "2026-11-13",
@@ -448,7 +462,9 @@
       "refs": [
         "servier"
       ],
-      "therapyId": "sevasemten"
+      "therapyId": "sevasemten",
+      "whyBecker": "This ends a major directly applicable Becker clinical-development program.",
+      "unknown": "No further development plan has been announced."
     },
     {
       "date": "2026-11-12",
@@ -457,7 +473,9 @@
       "refs": [
         "sat_news"
       ],
-      "therapyId": "forazapadin"
+      "therapyId": "forazapadin",
+      "whyBecker": "The MRI endpoint may help establish whether the proposed muscle-regeneration approach merits further investigation.",
+      "unknown": "Results in Duchenne may not translate to Becker; there is no confirmed Becker study."
     },
     {
       "date": "2026-11-10",
@@ -466,7 +484,9 @@
       "refs": [
         "cap_2026"
       ],
-      "therapyId": "deramiocel"
+      "therapyId": "deramiocel",
+      "whyBecker": "The sponsor explicitly identified Becker as a possible expansion population.",
+      "unknown": "Expansion was conditional, not an enrolled or scheduled Becker study."
     },
     {
       "date": "2026-11-05",
@@ -476,7 +496,9 @@
         "ker_news",
         "ker_pres"
       ],
-      "therapyId": "ker065"
+      "therapyId": "ker065",
+      "whyBecker": "The sponsor identifies Becker as a potential application of the muscle-directed mechanism.",
+      "unknown": "No Becker clinical efficacy or confirmed trial schedule."
     }
   ],
   "drugs": [
@@ -516,7 +538,8 @@
             "ract_trial"
           ]
         }
-      ]
+      ],
+      "momentum": "active"
     },
     {
       "id": "deramiocel",
@@ -587,7 +610,8 @@
             "cap_2026"
           ]
         }
-      ]
+      ],
+      "momentum": "setback"
     },
     {
       "id": "ker065",
@@ -632,7 +656,8 @@
           ]
         }
       ],
-      "trial": "NCT07704099"
+      "trial": "NCT07704099",
+      "momentum": "awaiting"
     },
     {
       "id": "givi",
@@ -662,7 +687,8 @@
             "givi_pipe"
           ]
         }
-      ]
+      ],
+      "momentum": "prospective"
     },
     {
       "id": "forazapadin",
@@ -678,7 +704,8 @@
       "refs": [
         "sat_news",
         "sat_finance_2026",
-        "sat_studies"
+        "sat_studies",
+        "sat_trail_registry"
       ],
       "claims": [
         {
@@ -718,7 +745,8 @@
           ]
         }
       ],
-      "trial": "NCT07287189"
+      "trial": "NCT07287189",
+      "momentum": "awaiting"
     },
     {
       "id": "stm",
@@ -769,7 +797,8 @@
           ]
         }
       ],
-      "trial": "NCT07994363"
+      "trial": "NCT07994363",
+      "momentum": "active"
     },
     {
       "id": "ifetroban",
@@ -814,7 +843,8 @@
             "ife_trial"
           ]
         }
-      ]
+      ],
+      "momentum": "prospective"
     },
     {
       "id": "txa127",
@@ -862,7 +892,8 @@
             "txa_reporting_2026"
           ]
         }
-      ]
+      ],
+      "momentum": "unconfirmed"
     },
     {
       "id": "srd",
@@ -894,7 +925,8 @@
             "srd_trial"
           ]
         }
-      ]
+      ],
+      "momentum": "active"
     },
     {
       "id": "canakinumab",
@@ -931,7 +963,8 @@
             "cana_status"
           ]
         }
-      ]
+      ],
+      "momentum": "unconfirmed"
     },
     {
       "id": "sglt2",
@@ -967,7 +1000,8 @@
             "sglt_action_2026"
           ]
         }
-      ]
+      ],
+      "momentum": "historical"
     },
     {
       "id": "vamorolone",
@@ -1004,7 +1038,8 @@
             "vamo_approval"
           ]
         }
-      ]
+      ],
+      "momentum": "completed"
     },
     {
       "id": "epm01",
@@ -1045,7 +1080,8 @@
             "neg_epi"
           ]
         }
-      ]
+      ],
+      "momentum": "historical"
     },
     {
       "id": "minus-epi",
@@ -1084,7 +1120,8 @@
             "epm_trial"
           ]
         }
-      ]
+      ],
+      "momentum": "historical"
     },
     {
       "id": "givinostat",
@@ -1124,7 +1161,8 @@
             "givinostat_label_2026"
           ]
         }
-      ]
+      ],
+      "momentum": "historical"
     },
     {
       "id": "sevasemten",
@@ -1164,7 +1202,8 @@
           ]
         }
       ],
-      "trial": "NCT05291091"
+      "trial": "NCT05291091",
+      "momentum": "discontinued"
     },
     {
       "id": "metformin",
@@ -1194,7 +1233,8 @@
             "met_trial"
           ]
         }
-      ]
+      ],
+      "momentum": "historical"
     },
     {
       "id": "tadalafil",
@@ -1218,7 +1258,8 @@
             "tad_trial"
           ]
         }
-      ]
+      ],
+      "momentum": "historical"
     },
     {
       "id": "sildenafil",
@@ -1248,7 +1289,8 @@
             "sil_card"
           ]
         }
-      ]
+      ],
+      "momentum": "historical"
     },
     {
       "id": "sodium-nitrate",
@@ -1280,7 +1322,8 @@
             "nit_trial"
           ]
         }
-      ]
+      ],
+      "momentum": "historical"
     },
     {
       "id": "follistatin",
@@ -1312,7 +1355,8 @@
             "foll_paper"
           ]
         }
-      ]
+      ],
+      "momentum": "historical"
     },
     {
       "id": "crd007",
@@ -1349,7 +1393,8 @@
             "crd_alias"
           ]
         }
-      ]
+      ],
+      "momentum": "historical"
     },
     {
       "id": "myo029",
@@ -1378,7 +1423,8 @@
             "myo_paper"
           ]
         }
-      ]
+      ],
+      "momentum": "historical"
     },
     {
       "id": "prednisone",
@@ -1411,7 +1457,8 @@
           ]
         }
       ],
-      "trial": "NCT04054375"
+      "trial": "NCT04054375",
+      "momentum": "historical"
     },
     {
       "id": "ace-inhibitors",
@@ -1442,7 +1489,8 @@
           ]
         }
       ],
-      "trial": "NCT02432885"
+      "trial": "NCT02432885",
+      "momentum": "historical"
     },
     {
       "id": "resveratrol",
@@ -1471,7 +1519,8 @@
             "resveratrol_2020"
           ]
         }
-      ]
+      ],
+      "momentum": "historical"
     }
   ],
   "siteChanges": [
@@ -1545,5 +1594,147 @@
         "ifetroban"
       ]
     }
-  ]
+  ],
+  "patientFocus": {
+    "reviewedOn": "2026-12-26",
+    "watch": [
+      {
+        "therapyId": "vamorolone",
+        "why": "Completed Phase 2 trial directly involving 46 Becker participants. This is direct Becker evidence, unlike the Duchenne approval.",
+        "next": "Further Becker-specific efficacy evidence or a confirmed development plan; neither is established by the Duchenne approval.",
+        "refs": [
+          "vamo_trial",
+          "vamo_approval"
+        ]
+      },
+      {
+        "therapyId": "rag18",
+        "why": "FDA orphan designation names both Becker and Duchenne. Early Duchenne data examine increasing utrophin.",
+        "next": "Further clinical data and an explicit Becker trial announcement; designation is not approval or evidence of benefit.",
+        "refs": [
+          "ract_fda",
+          "ract_data",
+          "ract_trial"
+        ]
+      },
+      {
+        "therapyId": "ker065",
+        "why": "Muscle-directed approach with a sponsor-stated Becker rationale and ongoing Phase 2 development in Duchenne.",
+        "next": "Initial Duchenne Phase 2 data expected in the first half of 2027; no Becker trial confirmed.",
+        "refs": [
+          "ker_news",
+          "ker_pres",
+          "ker_study_id"
+        ]
+      },
+      {
+        "therapyId": "forazapadin",
+        "why": "Investigational muscle-regeneration approach being tested in Duchenne; potentially relevant shared biology.",
+        "next": "TRAILHEAD follow-up and BASECAMP Phase 2 MRI results; no Becker trial confirmed.",
+        "refs": [
+          "sat_news",
+          "sat_studies"
+        ]
+      },
+      {
+        "therapyId": "stm",
+        "why": "Investigational cell therapy targeting cardiomyopathy in Duchenne, a complication also relevant to Becker.",
+        "next": "THRIVE-2 enrollment and results; no confirmed Becker eligibility or benefit.",
+        "refs": [
+          "stm_news",
+          "stm_dose_2026",
+          "stm_registry_2026"
+        ]
+      },
+      {
+        "therapyId": "deramiocel",
+        "why": "Sponsor previously described conditional Becker expansion. Two FDA complete response letters in Duchenne have placed that path in doubt.",
+        "next": "Whether the planned FDA meeting request leads to a viable regulatory path; no Becker study confirmed.",
+        "refs": [
+          "cap_crl2",
+          "cap_2026",
+          "cap_leadership_2026"
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "therapyId": "forazapadin",
+        "title": "TRAILHEAD longer-term Duchenne follow-up",
+        "windowLabel": "By year-end 2026",
+        "deadline": "2026-12-31",
+        "kind": "estimate",
+        "text": "Sponsor expects 12-month data from four participants. Small uncontrolled cohort; no Becker efficacy conclusion.",
+        "refs": [
+          "sat_news"
+        ]
+      },
+      {
+        "therapyId": "forazapadin",
+        "title": "BASECAMP Phase 2 Duchenne data",
+        "windowLabel": "Q1 2027",
+        "deadline": "2027-03-31",
+        "kind": "estimate",
+        "text": "Sponsor expects results including the MRI fat-fraction primary endpoint.",
+        "refs": [
+          "sat_news"
+        ]
+      },
+      {
+        "therapyId": "ker065",
+        "title": "Initial Phase 2 Duchenne data",
+        "windowLabel": "First half of 2027",
+        "deadline": "2027-06-30",
+        "kind": "estimate",
+        "text": "Sponsor guidance for initial rinvatercept Phase 2 data; no Becker enrollment announced.",
+        "refs": [
+          "ker_news",
+          "ker_study_id"
+        ]
+      },
+      {
+        "therapyId": "deramiocel",
+        "title": "FDA Type A meeting request",
+        "windowLabel": "No date announced",
+        "deadline": null,
+        "kind": "plan",
+        "text": "Sponsor stated intent to request a meeting following the second Duchenne complete response letter. Meeting and outcome are unconfirmed.",
+        "refs": [
+          "cap_leadership_2026",
+          "cap_crl2"
+        ]
+      }
+    ],
+    "trials": [
+      {
+        "therapyId": "stm",
+        "trialId": "NCT07994363",
+        "name": "THRIVE-2",
+        "category": "related-dmd",
+        "status": "Recruiting",
+        "eligibility": "Duchenne muscular dystrophy with cardiomyopathy; age 8 or older. Becker eligibility not established.",
+        "locations": "Consult registry for current recruiting sites.",
+        "checkedOn": "2026-12-26",
+        "refs": [
+          "stm_registry_2026",
+          "stm_dose_2026"
+        ]
+      },
+      {
+        "therapyId": "forazapadin",
+        "trialId": "NCT06867107",
+        "name": "TRAILHEAD",
+        "category": "related-dmd",
+        "status": "Recruiting",
+        "eligibility": "Duchenne muscular dystrophy; eligibility varies by cohort. Sponsor describes new participants aged 16–25. Not a Becker trial.",
+        "locations": "United States and Australia; confirm sites and cohort eligibility with the study team.",
+        "checkedOn": "2026-12-26",
+        "refs": [
+          "sat_studies",
+          "sat_news",
+          "sat_trail_registry"
+        ]
+      }
+    ]
+  }
 }
