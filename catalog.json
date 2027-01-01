@@ -415,6 +415,42 @@
       "publisher": "Satellos Bioscience",
       "date": "2026-11-06",
       "url": "https://ir.satellos.com/news/news-details/2026/Satellos-Changes-Primary-Efficacy-Endpoint-in-BASECAMP-Phase-2-Pediatric-Trial-to-MRI-Measured-Fat-Fraction-Following-FDA-Feedback/default.aspx"
+    },
+    "atal_phase2b": {
+      "title": "Ataluren phase 2b DMD/BMD trial registration (NCT00592553)",
+      "publisher": "Australian New Zealand Clinical Trials Registry (imported ClinicalTrials.gov record)",
+      "date": "2020-04-07",
+      "url": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=1789&isClinicalTrial=True"
+    },
+    "atal_paper": {
+      "title": "Ataluren treatment of patients with nonsense mutation dystrophinopathy",
+      "publisher": "Muscle & Nerve",
+      "date": "2014-07-21",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4241581/"
+    },
+    "atal_phase2a": {
+      "title": "Nonambulatory nonsense-mutation DMD/BMD phase 2a trial results",
+      "publisher": "ClinicalTrials.gov",
+      "date": "2020-07-29",
+      "url": "https://clinicaltrials.gov/study/NCT01009294?rank=10&tab=results&term=ptc124&viewType=Table"
+    },
+    "atal_nda": {
+      "title": "PTC withdraws Translarna NDA resubmission",
+      "publisher": "PTC Therapeutics",
+      "date": "2026-02-12",
+      "url": "https://ir.ptcbio.com/news-releases/news-release-details/ptc-therapeutics-provides-regulatory-update-translarnatm-2"
+    },
+    "atal_sec": {
+      "title": "PTC Therapeutics quarterly report for September 30, 2026",
+      "publisher": "SEC / PTC Therapeutics",
+      "date": "2026-09-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1070081/000110465926120223/tmb-20260930x10q.htm"
+    },
+    "atal_ema": {
+      "title": "Translarna European marketing authorization non-renewal",
+      "publisher": "EMA",
+      "date": "2025-03-28",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/translarna"
     }
   },
   "updates": [
@@ -2091,13 +2127,96 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ataluren",
+      "name": "Ataluren",
+      "alias": "PTC124 / Translarna; premature stop-codon readthrough",
+      "developer": "PTC Therapeutics",
+      "developerUrl": "https://ir.ptcbio.com/news-releases/news-release-details/ptc-therapeutics-provides-regulatory-update-translarnatm-2",
+      "group": "explicit",
+      "status": "setback",
+      "stage": "Historical Phase 2 DMD/BMD eligibility; U.S. DMD NDA withdrawn",
+      "tissue": "skeletal",
+      "date": "2026-09-30",
+      "refs": [
+        "atal_phase2b",
+        "atal_paper",
+        "atal_phase2a",
+        "atal_nda",
+        "atal_sec",
+        "atal_ema"
+      ],
+      "trial": "NCT00592553",
+      "claims": [
+        {
+          "text": "A mutation-specific dystrophin-restoration approach restricted to nonsense mutations; historical phase 2b (NCT00592553) and phase 2a (NCT01009294) trials explicitly included Duchenne/Becker eligibility. A separately confirmed Becker enrollment count or treatment effect was not located.",
+          "refs": [
+            "atal_phase2b",
+            "atal_phase2a",
+            "atal_paper"
+          ]
+        },
+        {
+          "text": "The phase 2b randomized trial enrolled 174 participants. At 48 weeks the lower-dose arm had a 29.7 m advantage in six-minute walk distance change versus placebo (nominal p=0.149); the high-dose arm did not show benefit. This is not a confirmed Becker-specific effect.",
+          "refs": [
+            "atal_paper",
+            "atal_phase2b"
+          ]
+        },
+        {
+          "text": "The nonambulatory phase 2a study enrolled six participants and was terminated early after lack of high-dose efficacy in the related study; planned final visits were not performed.",
+          "refs": [
+            "atal_phase2a"
+          ]
+        },
+        {
+          "text": "PTC withdrew its U.S. nonsense-mutation DMD application on February 12, 2026 following FDA feedback and subsequently reported no further U.S. DMD development planned. EU conditional DMD authorization was not renewed on March 28, 2025. These decisions do not establish Becker efficacy or approval.",
+          "refs": [
+            "atal_nda",
+            "atal_sec",
+            "atal_ema"
+          ]
+        }
+      ],
+      "momentum": "setback",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "function",
+            "safety"
+          ],
+          "population": "Nonsense-mutation dystrophinopathy; DMD/BMD eligibility, separate BMD enrollment unconfirmed",
+          "design": "Randomized double-blind placebo-controlled phase 2b; 174 participants; 48 weeks",
+          "status": "mixed",
+          "finding": "Lower-dose arm 29.7 m advantage over placebo in six-minute walk distance change (nominal p=0.149); high-dose arm lacked benefit. No drug-related serious adverse events reported.",
+          "limits": "Primary analysis did not establish statistically significant efficacy; exploratory findings do not establish a separate Becker treatment effect.",
+          "refs": [
+            "atal_paper",
+            "atal_phase2b"
+          ]
+        },
+        {
+          "types": [
+            "unreported"
+          ],
+          "population": "Nonambulatory nonsense-mutation DMD/BMD eligibility; 6 participants, BMD count unconfirmed",
+          "design": "Open-label phase 2a; terminated early",
+          "status": "no-result",
+          "finding": "Planned final visits were not conducted following termination; no interpretable final efficacy assessment.",
+          "limits": "Small uncontrolled and prematurely terminated study; no confirmed separate BMD efficacy result.",
+          "refs": [
+            "atal_phase2a"
+          ]
+        }
+      ]
     }
   ],
   "siteChanges": [
     {
       "date": "2027-01-01",
       "title": "Add planned Swiss Becker trial and refine evidence assessments",
-      "text": "Added the previously registered diroximel fumarate study; recorded older TRAILHEAD interim findings and clarified RAG-18, givinostat and ifetroban assessments. Marked expired TRAILHEAD timing as unconfirmed and updated trial-opportunity details. These are catalog and verification changes, not new public news events.",
+      "text": "Added the previously registered diroximel fumarate study; recorded older TRAILHEAD interim findings and clarified RAG-18, givinostat and ifetroban assessments. Marked expired TRAILHEAD timing as unconfirmed and updated trial-opportunity details. These are catalog and verification changes, not new public news events. Added historical ataluren trials because their eligibility explicitly names Becker; separate Becker enrollment remains unconfirmed. Clarified the planned-study status label.",
       "url": "https://github.com/jordanglassman/becker-therapeutics/tree/review/becker-update-2027-01-01",
       "refs": [
         "df_swiss_trial",
@@ -2107,7 +2226,13 @@
         "givi_paper",
         "ife_trial",
         "stm_registry_2026",
-        "sat_studies"
+        "sat_studies",
+        "atal_phase2b",
+        "atal_paper",
+        "atal_phase2a",
+        "atal_nda",
+        "atal_sec",
+        "atal_ema"
       ],
       "therapyIds": [
         "diroximel-fumarate",
@@ -2115,7 +2240,8 @@
         "rag18",
         "givinostat",
         "ifetroban",
-        "stm"
+        "stm",
+        "ataluren"
       ]
     },
     {
