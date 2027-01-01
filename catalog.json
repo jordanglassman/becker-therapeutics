@@ -455,6 +455,19 @@
   },
   "updates": [
     {
+      "date": "2027-01-01",
+      "title": "Diroximel fumarate: newly identified Becker trial",
+      "text": "Identified during the January 1 review: a planned 28-day, open-label Becker study in Basel, Switzerland. The registry was last updated August 12, 2026; this is not a new trial announcement.",
+      "refs": [
+        "df_swiss_trial"
+      ],
+      "therapyId": "diroximel-fumarate",
+      "whyBecker": "The study specifically targets adults with Becker muscular dystrophy and tests muscle energy metabolism and physical performance.",
+      "unknown": "Recruitment had not started in the August 2026 registry record. Current recruitment, enrollment and results remain unconfirmed.",
+      "newsType": "trial-design",
+      "interpretation": "The study received ethics authorization in June 2026. Its short duration, open-label design and lack of a control group limit conclusions about efficacy. No clinical outcome has been reported."
+    },
+    {
       "date": "2026-12-18",
       "title": "STM-01: first THRIVE-2 participant dosed",
       "text": "Secretome announced first dosing in its Phase 2 DMD study. No BMD enrollment or efficacy result was announced.",
@@ -2216,7 +2229,7 @@
     {
       "date": "2027-01-01",
       "title": "Add planned Swiss Becker trial and refine evidence assessments",
-      "text": "Added the previously registered diroximel fumarate study; recorded older TRAILHEAD interim findings and clarified RAG-18, givinostat and ifetroban assessments. Marked expired TRAILHEAD timing as unconfirmed and updated trial-opportunity details. These are catalog and verification changes, not new public news events. Added historical ataluren trials because their eligibility explicitly names Becker; separate Becker enrollment remains unconfirmed. Clarified the planned-study status label.",
+      "text": "Added the previously registered diroximel fumarate study; recorded older TRAILHEAD interim findings and clarified RAG-18, givinostat and ifetroban assessments. Marked expired TRAILHEAD timing as unconfirmed and updated trial-opportunity details. These are catalog and verification changes, not new public news events. Added historical ataluren trials because their eligibility explicitly names Becker; separate Becker enrollment remains unconfirmed. Clarified the planned-study status label. The newly identified Swiss Becker trial is highlighted publicly as a catalog discovery, with its original registry date stated, not as a new trial announcement.",
       "url": "https://github.com/jordanglassman/becker-therapeutics/tree/review/becker-update-2027-01-01",
       "refs": [
         "df_swiss_trial",
