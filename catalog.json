@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2027-01-01",
   "version": "0.1",
   "sources": {
     "servier": {
@@ -403,6 +403,54 @@
       "publisher": "ClinicalTrials.gov / ClinicalTrials.gg",
       "date": "2026-12-21",
       "url": "https://clinicaltrials.gg/study/NCT06867107"
+    },
+    "df_swiss_trial": {
+      "title": "Swiss study registry: diroximel fumarate in adults with Becker (SNCTP000006936 / BASEC2026-00617)",
+      "publisher": "Human Research Switzerland / Swiss Federal Office of Public Health",
+      "date": "2026-08-12",
+      "url": "https://www.humanforschung-schweiz.ch/en/trial-search/study-detail/68283/translate/en/?cHash=ca9043db537c6ff55624b1a2063bef93"
+    },
+    "sat_nov6_2026": {
+      "title": "November 6 BASECAMP endpoint amendment and interim TRAILHEAD data",
+      "publisher": "Satellos Bioscience",
+      "date": "2026-11-06",
+      "url": "https://ir.satellos.com/news/news-details/2026/Satellos-Changes-Primary-Efficacy-Endpoint-in-BASECAMP-Phase-2-Pediatric-Trial-to-MRI-Measured-Fat-Fraction-Following-FDA-Feedback/default.aspx"
+    },
+    "atal_phase2b": {
+      "title": "Ataluren phase 2b DMD/BMD trial registration (NCT00592553)",
+      "publisher": "Australian New Zealand Clinical Trials Registry (imported ClinicalTrials.gov record)",
+      "date": "2020-04-07",
+      "url": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=1789&isClinicalTrial=True"
+    },
+    "atal_paper": {
+      "title": "Ataluren treatment of patients with nonsense mutation dystrophinopathy",
+      "publisher": "Muscle & Nerve",
+      "date": "2014-07-21",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4241581/"
+    },
+    "atal_phase2a": {
+      "title": "Nonambulatory nonsense-mutation DMD/BMD phase 2a trial results",
+      "publisher": "ClinicalTrials.gov",
+      "date": "2020-07-29",
+      "url": "https://clinicaltrials.gov/study/NCT01009294?rank=10&tab=results&term=ptc124&viewType=Table"
+    },
+    "atal_nda": {
+      "title": "PTC withdraws Translarna NDA resubmission",
+      "publisher": "PTC Therapeutics",
+      "date": "2026-02-12",
+      "url": "https://ir.ptcbio.com/news-releases/news-release-details/ptc-therapeutics-provides-regulatory-update-translarnatm-2"
+    },
+    "atal_sec": {
+      "title": "PTC Therapeutics quarterly report for September 30, 2026",
+      "publisher": "SEC / PTC Therapeutics",
+      "date": "2026-09-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1070081/000110465926120223/tmb-20260930x10q.htm"
+    },
+    "atal_ema": {
+      "title": "Translarna European marketing authorization non-renewal",
+      "publisher": "EMA",
+      "date": "2025-03-28",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/translarna"
     }
   },
   "updates": [
@@ -560,13 +608,15 @@
       "evidenceAssessment": [
         {
           "types": [
-            "biomarker"
+            "biomarker",
+            "function",
+            "safety"
           ],
           "population": "Duchenne",
-          "design": "Early human cohort; sponsor-reported",
+          "design": "First-in-human open-label dose-escalation study; sponsor interim disclosure",
           "status": "signal",
-          "finding": "Sponsor reported 3.5–5.3× sarcolemmal utrophin changes.",
-          "limits": "Biological activity is not proof of greater strength, mobility or slower progression; no Becker data.",
+          "finding": "Sponsor reported 3.5–5.3-fold sarcolemmal utrophin increases, favorable motor and pulmonary trajectories, and no serious adverse events or dose-limiting toxicities in the reported interim data.",
+          "limits": "Uncontrolled interim findings; clinically meaningful effect size, comparative safety and durability are not established. No Becker enrollment or outcomes.",
           "refs": [
             "ract_data",
             "ract_trial"
@@ -788,7 +838,8 @@
         "sat_news",
         "sat_finance_2026",
         "sat_studies",
-        "sat_trail_registry"
+        "sat_trail_registry",
+        "sat_nov6_2026"
       ],
       "claims": [
         {
@@ -826,6 +877,12 @@
           "refs": [
             "sat_news"
           ]
+        },
+        {
+          "text": "On November 6, 2026, Satellos reported interim open-label TRAILHEAD data in Duchenne: mean biceps brachii MRI fat fraction fell from 49.7% to 46.0% by day 140 (3.7 percentage points); strength was stable, total effort increased and creatine kinase decreased. These are sponsor-reported findings, not controlled Becker results.",
+          "refs": [
+            "sat_nov6_2026"
+          ]
         }
       ],
       "trial": "NCT07287189",
@@ -843,6 +900,20 @@
           "refs": [
             "sat_news",
             "sat_studies"
+          ]
+        },
+        {
+          "types": [
+            "biomarker",
+            "function"
+          ],
+          "population": "Duchenne adults",
+          "design": "Open-label Phase 2 TRAILHEAD; interim day-140 sponsor disclosure",
+          "status": "signal",
+          "finding": "Mean biceps MRI fat fraction decreased 3.7 percentage points; total effort increased, strength remained stable and creatine kinase decreased.",
+          "limits": "Uncontrolled early data; the announcement does not establish a causal functional benefit, statistical significance or a Becker-specific effect. The biceps measurement is distinct from BASECAMP's vastus lateralis endpoint.",
+          "refs": [
+            "sat_nov6_2026"
           ]
         }
       ]
@@ -966,7 +1037,7 @@
             "biomarker"
           ],
           "population": "Duchenne",
-          "design": "Phase 2; 46 participants; sponsor-reported results",
+          "design": "Randomized double-blind placebo-controlled Phase 2; 46 randomized; 12-month treatment with optional extension. Sponsor-reported efficacy.",
           "status": "signal",
           "finding": "Sponsor reported ejection-fraction improvement and plans an NDA with external natural-history comparisons.",
           "limits": "Cardiac imaging/function measures are intermediate outcomes; FDA raised comparator and endpoint concerns. No Becker-specific effect.",
@@ -1416,8 +1487,21 @@
           "population": "Becker",
           "design": "Randomized double-blind placebo-controlled; 51 enrolled, 12 months",
           "status": "mixed",
-          "finding": "Primary muscle fibrosis endpoint failed (p=0.8282); MRI fat fraction favored treatment, but no functional benefit established.",
+          "finding": "Primary fibrosis endpoint failed (between-group difference 1.04 percentage points, p=0.8282). Secondary MRI fat-fraction differences favored givinostat in whole thigh (−1.35 points, p=0.0149) and quadriceps (−1.96 points, p=0.0022); functional evaluations did not establish benefit.",
           "limits": "Baseline imbalance and secondary biomarker findings warrant caution; a favorable imaging measure does not establish meaningful functional benefit.",
+          "refs": [
+            "givi_paper"
+          ]
+        },
+        {
+          "types": [
+            "safety"
+          ],
+          "population": "Becker",
+          "design": "Same 12-month randomized, placebo-controlled trial; 51 enrolled",
+          "status": "uncertain",
+          "finding": "Adverse events were reported in 88.2% on givinostat and 52.9% on placebo; most were mild or moderate.",
+          "limits": "Small study; adverse-event percentages do not by themselves establish the comparative risk of individual events.",
           "refs": [
             "givi_paper"
           ]
@@ -1992,9 +2076,174 @@
           ]
         }
       ]
+    },
+    {
+      "id": "diroximel-fumarate",
+      "name": "Diroximel fumarate",
+      "alias": "Nrf2 pathway activation",
+      "developer": "University of Basel Children's Hospital (Dirk Fischer, investigator-sponsor)",
+      "developerUrl": "https://www.humanforschung-schweiz.ch/en/trial-search/study-detail/68283/translate/en/?cHash=ca9043db537c6ff55624b1a2063bef93",
+      "group": "explicit",
+      "status": "planned",
+      "stage": "Planned Becker proof-of-concept study; phase not specified",
+      "tissue": "skeletal",
+      "date": "2026-08-12",
+      "refs": [
+        "df_swiss_trial"
+      ],
+      "claims": [
+        {
+          "text": "The Swiss federal research registry identifies a Becker-specific 28-day, single-center, open-label study of diroximel fumarate, a repurposed multiple sclerosis medication. The study tests muscle energy metabolism and physical performance through a proposed Nrf2-linked protective pathway.",
+          "refs": [
+            "df_swiss_trial"
+          ]
+        },
+        {
+          "text": "Ethics authorization dated June 4, 2026; the August 12 registry update lists recruitment as not started. The identifiers are SNCTP000006936 and BASEC2026-00617. No participant enrollment, results, formal phase or confirmed opening date is reported.",
+          "refs": [
+            "df_swiss_trial"
+          ]
+        },
+        {
+          "text": "The planned population is ambulatory men aged 18–45 with confirmed BMD in Basel, Switzerland. Actual recruitment should be confirmed with the study team because the record has not been updated since August 2026.",
+          "refs": [
+            "df_swiss_trial"
+          ]
+        }
+      ],
+      "momentum": "prospective",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "unreported"
+          ],
+          "population": "Becker (planned; enrollment not established)",
+          "design": "28-day, open-label, single-arm, single-center proof-of-concept; sample size not specified",
+          "status": "no-result",
+          "finding": "Ethics-authorized study registered; no results or actual enrollment reported.",
+          "limits": "No placebo comparator and short treatment duration limit causal and long-term disease-modification inference. Approval for multiple sclerosis does not establish Becker efficacy.",
+          "refs": [
+            "df_swiss_trial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ataluren",
+      "name": "Ataluren",
+      "alias": "PTC124 / Translarna; premature stop-codon readthrough",
+      "developer": "PTC Therapeutics",
+      "developerUrl": "https://ir.ptcbio.com/news-releases/news-release-details/ptc-therapeutics-provides-regulatory-update-translarnatm-2",
+      "group": "explicit",
+      "status": "setback",
+      "stage": "Historical Phase 2 DMD/BMD eligibility; U.S. DMD NDA withdrawn",
+      "tissue": "skeletal",
+      "date": "2026-09-30",
+      "refs": [
+        "atal_phase2b",
+        "atal_paper",
+        "atal_phase2a",
+        "atal_nda",
+        "atal_sec",
+        "atal_ema"
+      ],
+      "trial": "NCT00592553",
+      "claims": [
+        {
+          "text": "A mutation-specific dystrophin-restoration approach restricted to nonsense mutations; historical phase 2b (NCT00592553) and phase 2a (NCT01009294) trials explicitly included Duchenne/Becker eligibility. A separately confirmed Becker enrollment count or treatment effect was not located.",
+          "refs": [
+            "atal_phase2b",
+            "atal_phase2a",
+            "atal_paper"
+          ]
+        },
+        {
+          "text": "The phase 2b randomized trial enrolled 174 participants. At 48 weeks the lower-dose arm had a 29.7 m advantage in six-minute walk distance change versus placebo (nominal p=0.149); the high-dose arm did not show benefit. This is not a confirmed Becker-specific effect.",
+          "refs": [
+            "atal_paper",
+            "atal_phase2b"
+          ]
+        },
+        {
+          "text": "The nonambulatory phase 2a study enrolled six participants and was terminated early after lack of high-dose efficacy in the related study; planned final visits were not performed.",
+          "refs": [
+            "atal_phase2a"
+          ]
+        },
+        {
+          "text": "PTC withdrew its U.S. nonsense-mutation DMD application on February 12, 2026 following FDA feedback and subsequently reported no further U.S. DMD development planned. EU conditional DMD authorization was not renewed on March 28, 2025. These decisions do not establish Becker efficacy or approval.",
+          "refs": [
+            "atal_nda",
+            "atal_sec",
+            "atal_ema"
+          ]
+        }
+      ],
+      "momentum": "setback",
+      "evidenceAssessment": [
+        {
+          "types": [
+            "function",
+            "safety"
+          ],
+          "population": "Nonsense-mutation dystrophinopathy; DMD/BMD eligibility, separate BMD enrollment unconfirmed",
+          "design": "Randomized double-blind placebo-controlled phase 2b; 174 participants; 48 weeks",
+          "status": "mixed",
+          "finding": "Lower-dose arm 29.7 m advantage over placebo in six-minute walk distance change (nominal p=0.149); high-dose arm lacked benefit. No drug-related serious adverse events reported.",
+          "limits": "Primary analysis did not establish statistically significant efficacy; exploratory findings do not establish a separate Becker treatment effect.",
+          "refs": [
+            "atal_paper",
+            "atal_phase2b"
+          ]
+        },
+        {
+          "types": [
+            "unreported"
+          ],
+          "population": "Nonambulatory nonsense-mutation DMD/BMD eligibility; 6 participants, BMD count unconfirmed",
+          "design": "Open-label phase 2a; terminated early",
+          "status": "no-result",
+          "finding": "Planned final visits were not conducted following termination; no interpretable final efficacy assessment.",
+          "limits": "Small uncontrolled and prematurely terminated study; no confirmed separate BMD efficacy result.",
+          "refs": [
+            "atal_phase2a"
+          ]
+        }
+      ]
     }
   ],
   "siteChanges": [
+    {
+      "date": "2027-01-01",
+      "title": "Add planned Swiss Becker trial and refine evidence assessments",
+      "text": "Added the previously registered diroximel fumarate study; recorded older TRAILHEAD interim findings and clarified RAG-18, givinostat and ifetroban assessments. Marked expired TRAILHEAD timing as unconfirmed and updated trial-opportunity details. These are catalog and verification changes, not new public news events. Added historical ataluren trials because their eligibility explicitly names Becker; separate Becker enrollment remains unconfirmed. Clarified the planned-study status label.",
+      "url": "https://github.com/jordanglassman/becker-therapeutics/tree/review/becker-update-2027-01-01",
+      "refs": [
+        "df_swiss_trial",
+        "sat_nov6_2026",
+        "sat_news",
+        "ract_data",
+        "givi_paper",
+        "ife_trial",
+        "stm_registry_2026",
+        "sat_studies",
+        "atal_phase2b",
+        "atal_paper",
+        "atal_phase2a",
+        "atal_nda",
+        "atal_sec",
+        "atal_ema"
+      ],
+      "therapyIds": [
+        "diroximel-fumarate",
+        "forazapadin",
+        "rag18",
+        "givinostat",
+        "ifetroban",
+        "stm",
+        "ataluren"
+      ]
+    },
     {
       "date": "2026-12-25",
       "title": "STM-01 dosing, financing, historical evidence and build validation",
@@ -2067,8 +2316,16 @@
     }
   ],
   "patientFocus": {
-    "reviewedOn": "2026-12-26",
+    "reviewedOn": "2027-01-01",
     "watch": [
+      {
+        "therapyId": "diroximel-fumarate",
+        "why": "A Swiss ethics-authorized trial explicitly targets adults with Becker rather than extrapolating from Duchenne.",
+        "next": "Confirm whether recruitment has opened and whether the short uncontrolled study produces interpretable metabolic and functional results. No opening date or results reported.",
+        "refs": [
+          "df_swiss_trial"
+        ]
+      },
       {
         "therapyId": "vamorolone",
         "why": "Completed Phase 2 trial directly involving 46 Becker participants. This is direct Becker evidence, unlike the Duchenne approval.",
@@ -2108,16 +2365,6 @@
         ]
       },
       {
-        "therapyId": "stm",
-        "why": "Investigational cell therapy targeting cardiomyopathy in Duchenne, a complication also relevant to Becker.",
-        "next": "THRIVE-2 enrollment and results; no confirmed Becker eligibility or benefit.",
-        "refs": [
-          "stm_news",
-          "stm_dose_2026",
-          "stm_registry_2026"
-        ]
-      },
-      {
         "therapyId": "deramiocel",
         "why": "Sponsor previously described conditional Becker expansion. Two FDA complete response letters in Duchenne have placed that path in doubt.",
         "next": "Whether the planned FDA meeting request leads to a viable regulatory path; no Becker study confirmed.",
@@ -2135,7 +2382,7 @@
         "windowLabel": "By year-end 2026",
         "deadline": "2026-12-31",
         "kind": "estimate",
-        "text": "Sponsor expects 12-month data from four participants. Small uncontrolled cohort; no Becker efficacy conclusion.",
+        "text": "The November 12 guidance anticipated 12-month data from four previously treated adults by year-end 2026. The stated window has passed; a subsequent readout was not located as of January 1, 2027. This small uncontrolled DMD cohort cannot establish Becker efficacy.",
         "refs": [
           "sat_news"
         ]
@@ -2178,14 +2425,27 @@
     ],
     "trials": [
       {
+        "therapyId": "diroximel-fumarate",
+        "trialId": null,
+        "name": "28-day fumarate study (SNCTP000006936; BASEC2026-00617)",
+        "category": "becker-planned",
+        "status": "Not yet recruiting in registry; current opening unconfirmed",
+        "eligibility": "Ambulatory men aged 18–45 with confirmed Becker muscular dystrophy; additional exclusion criteria in the Swiss registry.",
+        "locations": "Basel, Switzerland. Registry last updated August 12, 2026; confirm current availability with the investigator.",
+        "checkedOn": "2027-01-01",
+        "refs": [
+          "df_swiss_trial"
+        ]
+      },
+      {
         "therapyId": "stm",
         "trialId": "NCT07994363",
         "name": "THRIVE-2",
         "category": "related-dmd",
         "status": "Recruiting",
         "eligibility": "Duchenne muscular dystrophy with cardiomyopathy; age 8 or older. Becker eligibility not established.",
-        "locations": "Consult registry for current recruiting sites.",
-        "checkedOn": "2026-12-26",
+        "locations": "Flower Mound, Texas, United States (listed in the December 7 registry record); confirm current site status.",
+        "checkedOn": "2027-01-01",
         "refs": [
           "stm_registry_2026",
           "stm_dose_2026"
@@ -2199,7 +2459,7 @@
         "status": "Recruiting",
         "eligibility": "Duchenne muscular dystrophy; eligibility varies by cohort. Sponsor describes new participants aged 16–25. Not a Becker trial.",
         "locations": "United States and Australia; confirm sites and cohort eligibility with the study team.",
-        "checkedOn": "2026-12-26",
+        "checkedOn": "2027-01-01",
         "refs": [
           "sat_studies",
           "sat_news",
